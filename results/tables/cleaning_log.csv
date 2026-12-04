@@ -1,0 +1,9 @@
+stage,rows_before,rows_removed,rows_after,invoices_before,invoices_after,products_before,products_after,identified_customers_before,identified_customers_after
+invalid_required_fields,541909,0,541909,25900,25900,4070,4070,4372,4372
+exact_duplicate,541909,5268,536641,25900,25900,4070,4070,4372,4372
+invoice_identity_or_calendar_conflict,536641,0,536641,25900,25900,4070,4070,4372,4372
+cancelled_invoice,536641,9251,527390,25900,22064,4070,4059,4372,4339
+nonpositive_quantity,527390,1336,526054,22064,20728,4059,3941,4339,4339
+nonpositive_unit_price,526054,1176,524878,20728,19960,3941,3922,4339,4338
+non_merchandise_or_ancillary_code,524878,2341,522537,19960,19773,3922,3907,4338,4334
+unreviewed_stock_code,522537,0,522537,19773,19773,3907,3907,4334,4334

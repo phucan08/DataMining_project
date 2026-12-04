@@ -1,0 +1,18 @@
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @728938a9
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @728938a9
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @728938a9
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+apriori support 0.0200 rep 0: 800 reported rules in 6158.5 ms
+fpgrowth support 0.0200 rep 0: 800 reported rules in 127.0 ms
+fpgrowth support 0.0200 rep 1: 800 reported rules in 71.5 ms
+apriori support 0.0200 rep 1: 800 reported rules in 3840.6 ms
+apriori support 0.0200 rep 2: 800 reported rules in 3393.1 ms
+fpgrowth support 0.0200 rep 2: 800 reported rules in 69.1 ms
+apriori support 0.0500 rep 0: 4 reported rules in 50.8 ms
+fpgrowth support 0.0500 rep 0: 4 reported rules in 16.4 ms
+fpgrowth support 0.0500 rep 1: 4 reported rules in 17.6 ms
+apriori support 0.0500 rep 1: 4 reported rules in 60.3 ms
+apriori support 0.0500 rep 2: 4 reported rules in 43.8 ms
+fpgrowth support 0.0500 rep 2: 4 reported rules in 8.8 ms

@@ -1,0 +1,5 @@
+algorithm,requested_support,median,min,max
+apriori,0.05,471.429,467.9169,473.8192
+fpgrowth,0.01,1627.9869,1531.2248,1819.4426
+fpgrowth,0.02,814.1284,801.8918,859.4656
+fpgrowth,0.05,433.9818,415.9924,461.6915

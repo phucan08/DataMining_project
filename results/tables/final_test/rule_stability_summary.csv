@@ -1,0 +1,5 @@
+group,fixed_rules,test_baskets,test_antecedent_absent,test_joint_count_below_20,test_joint_count_at_least_20,test_lift_above_1
+selected_global,738,5572,13,49,689,720
+global_identified,455,3853,0,76,379,455
+Segment_1,574,2579,1,195,379,572
+Segment_2,230,1274,0,180,50,229

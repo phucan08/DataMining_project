@@ -1,0 +1,28 @@
+{
+  "fit_split": "train",
+  "reference_date_exclusive": "2011-08-01T00:00:00",
+  "fit_customers": 3145,
+  "input_columns": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "transformation": "log1p_then_population_standardization",
+  "log_means": {
+    "Recency": 3.945981384215662,
+    "Frequency": 1.1911403873316733,
+    "Monetary": 6.340939749756746
+  },
+  "log_population_scales": {
+    "Recency": 1.1235315597040294,
+    "Frequency": 0.5948794347646489,
+    "Monetary": 1.1864463794055995
+  },
+  "raw_train_skewness": {
+    "Recency": 0.8139970255780357,
+    "Frequency": 9.017912353899998,
+    "Monetary": 15.349082008972477
+  },
+  "zero_variance_scale_policy": "use_1",
+  "monetary_definition": "gross_valid_merchandise_purchases_before_returns_excluding_non_merchandise"
+}

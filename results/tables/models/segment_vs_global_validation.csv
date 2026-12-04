@@ -1,0 +1,4 @@
+method,eligible_baskets,hits,hit_rate_at_5,rule_coverage,baskets_with_rule_recommendation,returned_recommendations
+popularity,2274,64,0.028144239226033423,0.0,0,11370
+global_rules_identified,2274,330,0.14511873350923482,0.7704485488126649,1752,11370
+segment_rules,2274,320,0.14072119613016712,0.7673702726473175,1745,11370

@@ -1,0 +1,84 @@
+{
+  "raw_rows": 541909,
+  "clean_purchase_rows": 522537,
+  "excluded_rows": 19372,
+  "clean_purchase_invoices": 19773,
+  "clean_product_ids": 3907,
+  "clean_known_customer_ids": 4334,
+  "clean_rows_missing_customer_id": 131387,
+  "quarantined_conflicting_invoice_ids": 0,
+  "unreviewed_positive_stock_codes": [],
+  "purchase_value_micro_gbp": 10247219320000,
+  "purchase_value_gbp": 10247219.32,
+  "money_definition": "gross_valid_merchandise_purchases_before_returns_excluding_non_merchandise",
+  "exact_money_scale": 1000000,
+  "generated_at_utc": "2026-11-17T17:06:55.789210+00:00",
+  "raw_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "cleaning_policy_sha256": "b217f5d90667d806df181d02b8b01650dc4b07c579dff594ff725a56755eb0fe",
+  "source_code_sha256": "3bf79038ea2686b7ba69bca61968ce99076e0675891ed8875a80ccdee219be15",
+  "basket_item_pairs": 517289,
+  "train_product_vocabulary": 3564,
+  "rfm_train_customers": 3145,
+  "rfm_reference_date": "2011-08-01T00:00:00",
+  "cohorts": [
+    {
+      "split": "train",
+      "purchase_lines": 274949,
+      "invoices": 11044,
+      "product_ids": 3564,
+      "identified_customers": 3145,
+      "identified_invoices": 10075,
+      "single_item_baskets": 898,
+      "new_identified_customer_ids_vs_train": 0,
+      "invoices_with_no_train_customer_profile": 969
+    },
+    {
+      "split": "validation",
+      "purchase_lines": 82802,
+      "invoices": 3157,
+      "product_ids": 2945,
+      "identified_customers": 1769,
+      "identified_invoices": 3006,
+      "single_item_baskets": 213,
+      "new_identified_customer_ids_vs_train": 468,
+      "invoices_with_no_train_customer_profile": 708
+    },
+    {
+      "split": "test",
+      "purchase_lines": 164786,
+      "invoices": 5572,
+      "product_ids": 3164,
+      "identified_customers": 2559,
+      "identified_invoices": 5321,
+      "single_item_baskets": 389,
+      "new_identified_customer_ids_vs_train": 929,
+      "invoices_with_no_train_customer_profile": 1719
+    }
+  ],
+  "train_rfm_purchase_value_gbp": 4511871.99,
+  "extreme_purchase_lines_with_later_exact_return_evidence": 3,
+  "matrix_shapes": {
+    "train": [
+      11044,
+      3564
+    ],
+    "validation": [
+      3157,
+      3564
+    ],
+    "test": [
+      5572,
+      3564
+    ]
+  },
+  "checks": {
+    "raw_row_accounting": true,
+    "basket_value_reconciliation": true,
+    "rfm_value_reconciliation": true,
+    "binary_invoice_product_uniqueness": true,
+    "one_split_per_invoice": true,
+    "all_train_source_lines_before_cutoff": true,
+    "train_only_product_catalog_and_transform": true,
+    "sample_rfm_reconciliations": 5
+  }
+}

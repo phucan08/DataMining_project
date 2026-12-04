@@ -1,0 +1,19 @@
+{
+  "source": "first_400_rows_of_verified_raw_workbook",
+  "checked_invoice_ids": [
+    "536369",
+    "536371",
+    "536374",
+    "536381"
+  ],
+  "checked_item_pairs": 37,
+  "all_match_raw_after_exact_deduplication": true,
+  "example_source_lines": [
+    {
+      "InvoiceNo": "536381",
+      "StockCode": "22139",
+      "Quantity": 23,
+      "UnitPrice": "4.25"
+    }
+  ]
+}

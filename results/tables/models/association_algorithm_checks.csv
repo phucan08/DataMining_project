@@ -1,0 +1,4 @@
+requested_support,minimum_count,fp_reported_max3_rules,apriori_completed,same_rules_and_counts,all_fp_counts_verified_independently
+0.01,111,3242,False,,True
+0.02,221,218,False,,True
+0.05,553,0,True,True,True

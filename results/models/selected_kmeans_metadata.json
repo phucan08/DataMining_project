@@ -1,0 +1,39 @@
+{
+  "k": 2,
+  "base_seed": 42,
+  "best_actual_initialization_seed": 14168,
+  "raw_cluster_to_segment": {
+    "1": "Segment_1",
+    "0": "Segment_2"
+  },
+  "centers_standardized": [
+    [
+      0.447959012954793,
+      -0.532490762452483,
+      -0.493079196192881
+    ],
+    [
+      -0.896345467715838,
+      1.06548962677752,
+      0.986628887801977
+    ]
+  ],
+  "feature_names": [
+    "RecencyLogZ",
+    "FrequencyLogZ",
+    "MonetaryLogZ"
+  ],
+  "distance": "euclidean_without_additional_normalization",
+  "selection_uses_train_internal_metrics_only": true,
+  "full_silhouette_customers": 3145,
+  "selected_k_metrics": {
+    "k": 2,
+    "mean_silhouette": 0.4439846569929398,
+    "sd_silhouette": 0.00021815276358603714,
+    "mean_sse": 4857.848893557343,
+    "mean_pairwise_ARI": 0.9953694372911361,
+    "minimum_cluster_fraction_across_seeds": 0.33131955484896664,
+    "eligible": true
+  },
+  "final_test_scored": false
+}

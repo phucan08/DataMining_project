@@ -48,7 +48,7 @@ Each invoice is a binary StockCode set; Quantity cannot count an item multiple t
 
 For A→B: support=count(A∪B)/N; confidence=count(A∪B)/count(A); lift=confidence/(count(B)/N). Python bitsets independently verify counts. Mine presence only, aligning Weka thresholds because Apriori rounds support×N while FP-Growth uses ceil.
 
-Weka 3.8.7 is the actual backend. Full-train FP-Growth completes support 1%, 2%, 5%; Apriori reaches the 45-second wall limit at 1%/2% and completes at 5% with zero rules. Partial outputs and timeout durations are not treated as completed runs. A matched 500-training-invoice comparison produces 800 rules at 2% and four at 5%, identical across algorithms in every count. Three repetitions report medians. Timings combine fitting/rule generation; separate mining time and memory were not measured.
+Weka is required for this course project. The Java bridge runs Weka 3.8.7 Apriori, FP-Growth, and SimpleKMeans. Python prepares the inputs and independently checks counts and evaluation metrics. Full-train FP-Growth completes support 1%, 2%, 5%; Apriori reaches the 45-second wall limit at 1%/2% and completes at 5% with zero rules. Partial outputs and timeout durations are not treated as completed runs. A matched 500-training-invoice comparison produces 800 rules at 2% and four at 5%, identical across algorithms in every count. Three repetitions report medians. Timings combine fitting/rule generation; separate mining time and memory were not measured.
 
 The 18 settings combine support 1/2/5%, reported length 2/3, confidence 0.3/0.5/0.7, lift≥1.1, count≥20. Validation selects support 1%, length 2, confidence≥0.3: 738 rules. Support requires at least 111 of 11,044 training baskets.
 

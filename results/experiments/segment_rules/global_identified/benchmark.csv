@@ -1,0 +1,2 @@
+algorithm,requested_support,minimum_count,effective_weka_support,repeat,fit_and_rule_generation_ms,all_generated_rules,reported_max3_rules,n_transactions,frequent_singleton_columns,mining_max_items
+fpgrowth,0.010000000000,101,0.010000000000,0,1050.219400,1244,1244,10075,590,3

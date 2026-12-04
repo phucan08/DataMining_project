@@ -1,0 +1,71 @@
+{
+  "final_test_receipt_sha256": "e4265942269a52f331f56d2900f3a9899c959d4c1ccdf1516e9d0fdd4d628fa4",
+  "test_scored": true,
+  "frozen_models_and_data_verified": true,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d0bb6fe60eeeb88b6fca5d1ed0c5cea86ad5ae305811ae3df76bddde760662c0"
+    },
+    {
+      "path": "TODO.md",
+      "sha256": "b20ce51d05388ad4f146fcc3bc468d12aed22afbb924fcbabc195cc148fd026b"
+    },
+    {
+      "path": "docs/progress.md",
+      "sha256": "5334ce7c41f25cc819f1c7117d160f04db77e9ca35c7754b8bcf529a20722c04"
+    },
+    {
+      "path": "docs/eda_report.md",
+      "sha256": "d7c3566601745a97fb7ff564824d70a37c3de11da8bed088ce44c6658d3c06ab"
+    },
+    {
+      "path": "docs/experiment_report.md",
+      "sha256": "36c3df50ae5881c4aa0d374112265365c80e7ccdda64305e3ba15522e6f2c31c"
+    },
+    {
+      "path": "docs/final_evaluation_report.md",
+      "sha256": "0914c8a5936fb6621dab3c6bf4cb342386105898955528992c5016391d1e6a6b"
+    },
+    {
+      "path": "report/project_report.md",
+      "sha256": "40d7c000002373f53580f2810baf09f9b2b373577fa1a83cf1d5fd39a59022fd"
+    },
+    {
+      "path": "configs/project.json",
+      "sha256": "565a4268d75ca2e2b5e74fefd97d1bbdb6381d3c1c6272dd4f13b58f92097dee"
+    },
+    {
+      "path": "configs/final_evaluation_protocol.json",
+      "sha256": "2f5574fc1c8b74215265790c2a30c63a4cec5be3375645963f1b6a944edaa77f"
+    },
+    {
+      "path": "results/models/final_evaluation_lock.json",
+      "sha256": "5aba234eb64d163face810d037d8808069ad969862837f500f36657d0bc3d0fb"
+    },
+    {
+      "path": "results/tables/final_test/evaluation_receipt.json",
+      "sha256": "e4265942269a52f331f56d2900f3a9899c959d4c1ccdf1516e9d0fdd4d628fa4"
+    },
+    {
+      "path": "results/figures/16_final_test_comparison.svg",
+      "sha256": "142c1eb674724c7b9493b6bb241c17de51e1e5368df283ee56e80540a9ab71d8"
+    },
+    {
+      "path": "results/figures/16_final_test_comparison.png",
+      "sha256": "21b18b84231c9cdad2c905fef21f71d55488ff66ea3022a4b917552c005378a6"
+    },
+    {
+      "path": "scripts/report_final_evaluation.py",
+      "sha256": "fea45f0b5c7e3084baf9e281b66ecc9dff52cf370953b0a78f46761bf9283928"
+    },
+    {
+      "path": "scripts/run_final_evaluation.ps1",
+      "sha256": "88d897aac834171915d84d5925144614c0da8205a7f40bed52a0a2a0e60c680d"
+    },
+    {
+      "path": "scripts/verify_final_delivery.py",
+      "sha256": "3fd0ddb4f3dabc69304a009684a8ce09151a02d1e0c5e17293575c54ec4ae5c0"
+    }
+  ]
+}

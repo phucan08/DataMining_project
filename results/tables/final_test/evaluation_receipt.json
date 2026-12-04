@@ -1,0 +1,161 @@
+{
+  "evaluated_at_utc": "2026-11-17T18:07:37.702655+00:00",
+  "freeze_lock_sha256": "5aba234eb64d163face810d037d8808069ad969862837f500f36657d0bc3d0fb",
+  "summary": {
+    "test_scored": true,
+    "models_refitted": false,
+    "test_baskets": 5572,
+    "eligible_all_baskets": 5183,
+    "eligible_train_profile_baskets": 3579,
+    "mask_seed": 42,
+    "recommendation_k": 5,
+    "bootstrap_replicates": 2000,
+    "metrics": [
+      {
+        "cohort": "all_baskets",
+        "method": "global_rules",
+        "eligible_baskets": 5183,
+        "hits": 458,
+        "hit_rate_at_5": 0.08836581130619332,
+        "recall_at_5": 0.08836581130619332,
+        "precision_at_5_fixed_denominator": 0.017673162261238665,
+        "rule_coverage": 0.8124638240401312,
+        "zero_rule_fallback_rate": 0.18753617595986882,
+        "short_recommendation_rate": 0.0,
+        "returned_recommendations": 25915,
+        "hidden_targets_outside_train_vocabulary": 743,
+        "bootstrap_units": 2734
+      },
+      {
+        "cohort": "all_baskets",
+        "method": "popularity",
+        "eligible_baskets": 5183,
+        "hits": 90,
+        "hit_rate_at_5": 0.01736446073702489,
+        "recall_at_5": 0.01736446073702489,
+        "precision_at_5_fixed_denominator": 0.003472892147404978,
+        "rule_coverage": 0.0,
+        "zero_rule_fallback_rate": 1.0,
+        "short_recommendation_rate": 0.0,
+        "returned_recommendations": 25915,
+        "hidden_targets_outside_train_vocabulary": 743,
+        "bootstrap_units": 2734
+      },
+      {
+        "cohort": "train_profile_customers",
+        "method": "global_identified_rules",
+        "eligible_baskets": 3579,
+        "hits": 315,
+        "hit_rate_at_5": 0.08801341156747695,
+        "recall_at_5": 0.08801341156747695,
+        "precision_at_5_fixed_denominator": 0.01760268231349539,
+        "rule_coverage": 0.719195305951383,
+        "zero_rule_fallback_rate": 0.28080469404861697,
+        "short_recommendation_rate": 0.0,
+        "returned_recommendations": 17895,
+        "hidden_targets_outside_train_vocabulary": 521,
+        "bootstrap_units": 1605
+      },
+      {
+        "cohort": "train_profile_customers",
+        "method": "popularity",
+        "eligible_baskets": 3579,
+        "hits": 78,
+        "hit_rate_at_5": 0.02179379715004191,
+        "recall_at_5": 0.02179379715004191,
+        "precision_at_5_fixed_denominator": 0.0043587594300083824,
+        "rule_coverage": 0.0,
+        "zero_rule_fallback_rate": 1.0,
+        "short_recommendation_rate": 0.0,
+        "returned_recommendations": 17895,
+        "hidden_targets_outside_train_vocabulary": 521,
+        "bootstrap_units": 1605
+      },
+      {
+        "cohort": "train_profile_customers",
+        "method": "segment_rules",
+        "eligible_baskets": 3579,
+        "hits": 317,
+        "hit_rate_at_5": 0.08857222687901649,
+        "recall_at_5": 0.08857222687901649,
+        "precision_at_5_fixed_denominator": 0.017714445375803297,
+        "rule_coverage": 0.7161218217379156,
+        "zero_rule_fallback_rate": 0.2838781782620844,
+        "short_recommendation_rate": 0.0,
+        "returned_recommendations": 17895,
+        "hidden_targets_outside_train_vocabulary": 521,
+        "bootstrap_units": 1605
+      }
+    ],
+    "contrasts": [
+      {
+        "cohort": "all_baskets",
+        "contrast": "global_rules minus popularity",
+        "estimate_difference": 0.07100135056916843,
+        "ci95_lower": 0.06340030246361153,
+        "ci95_upper": 0.07892860781813679
+      },
+      {
+        "cohort": "train_profile_customers",
+        "contrast": "segment_rules minus global_identified_rules",
+        "estimate_difference": 0.0005588153115395345,
+        "ci95_lower": -0.004750040848425109,
+        "ci95_upper": 0.006001872713801487
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "results\\tables\\final_test\\bootstrap_intervals.csv",
+      "sha256": "068ba0fd012ae2bf92e50846ca336383c3e266a47479427864d5900ba202076a"
+    },
+    {
+      "path": "results\\tables\\final_test\\case_predictions.csv.gz",
+      "sha256": "b4d6643694d618b472c52e8018e9c2d8ad213d6c71d90dfe3b75557064d33bfa"
+    },
+    {
+      "path": "results\\tables\\final_test\\cohort_audit.csv",
+      "sha256": "58c8e26e6f16bc555b4a3179dded56c319211e21b4ff272a5124fda2166a476b"
+    },
+    {
+      "path": "results\\tables\\final_test\\completion_metrics.csv",
+      "sha256": "5ad8c301f4bf1740155515fde379a9d00f836ddfae6446b91949ee4c59e109f7"
+    },
+    {
+      "path": "results\\tables\\final_test\\error_examples.csv",
+      "sha256": "848a29f4fc05701e833c68a0c4d52a15b1423fd66f4e0dcfb327357efbda9874"
+    },
+    {
+      "path": "results\\tables\\final_test\\evaluation_started.json",
+      "sha256": "a1eabd2f76a4d2eb97c5c273f7c5811db3110cc0adc734e1d88a32df9778367f"
+    },
+    {
+      "path": "results\\tables\\final_test\\evaluation_summary.json",
+      "sha256": "9c5eb0ced807c5261bf7c4909f9a56303c4839f2efca94cd08e961bdf9ecba9a"
+    },
+    {
+      "path": "results\\tables\\final_test\\global_identified_rule_stability.csv",
+      "sha256": "e3b8870e4838fa95ac3b5a6bfc98c4d883884e4965d70dd6485dc664176e7e8a"
+    },
+    {
+      "path": "results\\tables\\final_test\\paired_bootstrap_contrasts.csv",
+      "sha256": "9d965a34e7e29022a5acd7a8af2003f683a43ec70919f817350d128e793a123a"
+    },
+    {
+      "path": "results\\tables\\final_test\\rule_stability_summary.csv",
+      "sha256": "dc02095d5925533f245b0e721942c95f9a5a0d790ce9bdfdd5fa6d146de7e7b3"
+    },
+    {
+      "path": "results\\tables\\final_test\\Segment_1_rule_stability.csv",
+      "sha256": "7eb0c706647d2aef6cb4eb9ead496a309e6c377f58f661f7d3ebe84daaf3d4bb"
+    },
+    {
+      "path": "results\\tables\\final_test\\Segment_2_rule_stability.csv",
+      "sha256": "cd02a1e067a60a1bba5824d5462500a783e13a8e82e0649d8741ec43256b3562"
+    },
+    {
+      "path": "results\\tables\\final_test\\selected_global_rule_stability.csv",
+      "sha256": "ea8d5c11241c9b8a06b689ad29dd21cce1ad214b562f9c888144ce2f477ba92f"
+    }
+  ]
+}

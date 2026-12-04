@@ -1,0 +1,68 @@
+{
+  "global_rules": {
+    "min_support": 0.01,
+    "max_len": 2.0,
+    "min_confidence": 0.3,
+    "rule_count": 738.0,
+    "eligible_baskets": 2944.0,
+    "hits": 405.0,
+    "hit_rate_at_5": 0.1375679347826087,
+    "rule_coverage": 0.8430706521739131,
+    "baskets_with_rule_recommendation": 2482.0,
+    "returned_recommendations": 14720.0,
+    "baseline_popularity": {
+      "eligible_baskets": 2944,
+      "hits": 82,
+      "hit_rate_at_5": 0.027853260869565216,
+      "rule_coverage": 0.0,
+      "baskets_with_rule_recommendation": 0,
+      "returned_recommendations": 14720
+    },
+    "selection_split": "validation",
+    "validation_used_for_selection_not_unbiased_final_test": true,
+    "eligible_validation_baskets": 2944,
+    "hidden_targets_outside_train_vocabulary": 188,
+    "rule_counts_independently_verified": true,
+    "final_test_scored": false
+  },
+  "clustering": {
+    "k": 2,
+    "base_seed": 42,
+    "best_actual_initialization_seed": 14168,
+    "raw_cluster_to_segment": {
+      "1": "Segment_1",
+      "0": "Segment_2"
+    },
+    "centers_standardized": [
+      [
+        0.447959012954793,
+        -0.532490762452483,
+        -0.493079196192881
+      ],
+      [
+        -0.896345467715838,
+        1.06548962677752,
+        0.986628887801977
+      ]
+    ],
+    "feature_names": [
+      "RecencyLogZ",
+      "FrequencyLogZ",
+      "MonetaryLogZ"
+    ],
+    "distance": "euclidean_without_additional_normalization",
+    "selection_uses_train_internal_metrics_only": true,
+    "full_silhouette_customers": 3145,
+    "selected_k_metrics": {
+      "k": 2,
+      "mean_silhouette": 0.4439846569929398,
+      "sd_silhouette": 0.00021815276358603714,
+      "mean_sse": 4857.848893557343,
+      "mean_pairwise_ARI": 0.9953694372911361,
+      "minimum_cluster_fraction_across_seeds": 0.33131955484896664,
+      "eligible": true
+    },
+    "final_test_scored": false
+  },
+  "final_test_scored": false
+}

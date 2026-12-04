@@ -2,7 +2,7 @@
 
 **Topic:** Mining E-commerce Purchasing Behavior Using Association Rules and Customer Segmentation  
 **Status:** draft for review/registration; instructor approval has not been confirmed.  
-**Team, deadline, and report template:** not provided; see [course_requirements.md](course_requirements.md).
+**Team, deadline, and report template:** pending. Weka is required for the project. The implemented workflow uses Weka for Apriori, FP-Growth, and SimpleKMeans, with Python for preprocessing and evaluation. See [course_requirements.md](course_requirements.md).
 
 This document records the proposed study. Current findings are in [project_report.md](../report/project_report.md).
 

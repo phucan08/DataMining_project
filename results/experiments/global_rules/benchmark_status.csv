@@ -1,0 +1,15 @@
+algorithm,requested_support,minimum_count,effective_weka_support,repeat,fit_and_rule_generation_ms,all_generated_rules,reported_max3_rules,n_transactions,frequent_singleton_columns,mining_max_items,status,rules_path,wall_seconds
+fpgrowth,0.01,111.0,0.01002806954,0,1819.4426,4270.0,3242.0,11044.0,764.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.01_rep0\fpgrowth_s0_rules.csv,
+fpgrowth,0.01,111.0,0.01002806954,1,1627.9869,4270.0,3242.0,11044.0,764.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.01_rep1\fpgrowth_s0_rules.csv,
+fpgrowth,0.01,111.0,0.01002806954,2,1531.2248,4270.0,3242.0,11044.0,764.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.01_rep2\fpgrowth_s0_rules.csv,
+apriori,0.01,,,0,,,,,,,timeout,,45.134692699997686
+fpgrowth,0.02,221.0,0.019988228903,0,859.4656,218.0,218.0,11044.0,298.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.02_rep0\fpgrowth_s0_rules.csv,
+fpgrowth,0.02,221.0,0.019988228903,1,801.8918,218.0,218.0,11044.0,298.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.02_rep1\fpgrowth_s0_rules.csv,
+fpgrowth,0.02,221.0,0.019988228903,2,814.1284,218.0,218.0,11044.0,298.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.02_rep2\fpgrowth_s0_rules.csv,
+apriori,0.02,,,0,,,,,,,timeout,,45.04234589997213
+fpgrowth,0.05,553.0,0.050049800797,0,461.6915,0.0,0.0,11044.0,35.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.05_rep0\fpgrowth_s0_rules.csv,
+fpgrowth,0.05,553.0,0.050049800797,1,433.9818,0.0,0.0,11044.0,35.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.05_rep1\fpgrowth_s0_rules.csv,
+fpgrowth,0.05,553.0,0.050049800797,2,415.9924,0.0,0.0,11044.0,35.0,-1.0,completed,results\experiments\global_rules\fpgrowth_support0.05_rep2\fpgrowth_s0_rules.csv,
+apriori,0.05,553.0,0.050049800797,0,471.429,0.0,0.0,11044.0,35.0,-1.0,completed,results\experiments\global_rules\apriori_support0.05_rep0\apriori_s0_rules.csv,
+apriori,0.05,553.0,0.050049800797,1,467.9169,0.0,0.0,11044.0,35.0,-1.0,completed,results\experiments\global_rules\apriori_support0.05_rep1\apriori_s0_rules.csv,
+apriori,0.05,553.0,0.050049800797,2,473.8192,0.0,0.0,11044.0,35.0,-1.0,completed,results\experiments\global_rules\apriori_support0.05_rep2\apriori_s0_rules.csv,

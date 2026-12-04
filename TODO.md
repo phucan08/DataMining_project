@@ -8,6 +8,8 @@ Available: [proposal](docs/proposal.md), [unconfirmed course requirements](docs/
 
 **Preparation complete:** 522,537 merchandise purchase lines, 19,773 baskets, RFM for 3,145 training customers, sparse vocabulary/matrices, training-fitted RFM transformations. See [preparation report](docs/data_preparation_report.md) and [policy](docs/data_preparation_policy.md).
 
+**Confirmed tool requirement:** use Weka. The project implements Apriori, FP-Growth, and SimpleKMeans using Weka 3.8.7 via the Java bridge. Any Explorer GUI requirement is pending.
+
 **EDA, experiments, and final test complete:** 16 PNG/SVG figure pairs; 738 rules and K=2 frozen before scoring; all-test HitRate@5 8.84% versus popularity 1.74%. Same-cohort comparisons do not demonstrate segment improvement. Customer bootstrap, consolidated reporting, and 24 passing tests are available. See [research report](report/project_report.md) and [final evaluation](docs/final_evaluation_report.md). Rubric/deadline/team, slides, and course-formatted submission remain pending.
 
 ### Completed final-test milestones
@@ -43,7 +45,7 @@ For each task, add an owner, target date, and evidence path. Mark complete only 
 ## 2. Stage 1 — Requirements and proposal
 
 - [ ] Obtain brief/rubric: deadline, team size, report format/length, presentation time, demo, submission channel.
-- [ ] Confirm required Weka/custom implementations/specific algorithms or self-collected data.
+- [ ] Confirm any Weka Explorer, custom implementation, specific algorithm, or self-collected data requirements.
 - [ ] Confirm citation and assistance-disclosure requirements.
 - [x] Describe the problem, intended users, and decisions supported.
 - [x] Fix the three RQs; revise after instructor feedback if needed.
@@ -64,7 +66,7 @@ For each task, add an owner, target date, and evidence path. Mark complete only 
 - [x] Create the dictionary for InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country.
 - [x] Create data/raw, data/processed, notebooks, src, configs, results/tables, results/figures, report, slides, and demo if needed.
 - [x] Establish the actual backend: Python/pandas/NumPy/openpyxl for data, Weka 3.8.7 for algorithms, ReportLab/Sharp for charts. sklearn/mlxtend/matplotlib remain unavailable and unnecessary for this backend.
-- [x] Export Weka inputs; separate Java algorithm execution from Python count/metric/table verification. Whether Weka is mandatory remains unconfirmed.
+- [x] Export Weka inputs; separate Java algorithm execution from Python count/metric/table verification. Weka is required.
 - [x] Record actual Python/library versions and reproducible environment files.
 - [x] Write README with goals/data/setup/execution order.
 - [ ] Set up code version storage; avoid unnecessary large data or account secrets.
@@ -288,7 +290,7 @@ This is a workload template, not a runtime promise or a precise estimate for an 
 
 ## 16. Original first-five tasks
 
-- [ ] Obtain rubric/deadline/tool requirements.
+- [ ] Obtain the rubric and deadline, including any Weka Explorer deliverables.
 - [x] Draft the three-RQ proposal.
 - [x] Download Online Retail, preserve raw, create dictionary.
 - [ ] Create a quality/cleaning-audit notebook.

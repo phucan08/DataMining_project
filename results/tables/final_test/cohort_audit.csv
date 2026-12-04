@@ -1,0 +1,5 @@
+cohort,total_baskets,eligible_baskets,single_item_baskets,identified_customers,targets_unseen_in_train
+all_baskets,5572,5183,389,2559,743
+missing_customer_id,251,222,29,0,38
+new_identified_customers,1468,1382,86,929,184
+train_profile_customers,3853,3579,274,1630,521

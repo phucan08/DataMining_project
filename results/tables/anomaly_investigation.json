@@ -1,0 +1,22 @@
+{
+  "raw_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "rows": 541909,
+  "nonstandard_stockcodes": 33,
+  "nonstandard_stockcode_rows": 2995,
+  "nonstandard_positive_purchase_rows": 2379,
+  "noncancel_negative_quantity_rows": 1336,
+  "positive_purchase_rows_before_other_filters": 530104,
+  "positive_purchase_rows_missing_description": 0,
+  "positive_purchase_rows_missing_customer_id": 132220,
+  "positive_purchase_exact_duplicates_after_first": 5226,
+  "duplicate_positive_purchase_value_gbp": 24573.74,
+  "invoice_ids_with_multiple_times": 43,
+  "max_invoice_span_minutes": 1.0,
+  "multi_time_invoices_crossing_calendar_dates": 0,
+  "invoice_ids_with_multiple_known_customers": 0,
+  "invoice_ids_with_multiple_countries": 0,
+  "invoice_ids_with_partially_missing_customer": 0,
+  "invoice_ids_without_any_known_customer": 3710,
+  "positive_purchase_product_ids_with_description_variants": 220,
+  "no_rows_cleaned": true
+}

@@ -1,0 +1,41 @@
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @5d099f62
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @5d099f62
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @5d099f62
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+k=2 base=42 SSE=4857.84376
+k=2 base=43 SSE=4857.84666
+k=2 base=44 SSE=4857.85515
+k=2 base=45 SSE=4857.85515
+k=2 base=46 SSE=4857.84376
+k=3 base=42 SSE=3642.05536
+k=3 base=43 SSE=3642.05536
+k=3 base=44 SSE=3642.05483
+k=3 base=45 SSE=3642.05536
+k=3 base=46 SSE=3642.05536
+k=4 base=42 SSE=2849.69017
+k=4 base=43 SSE=2849.69017
+k=4 base=44 SSE=2849.69017
+k=4 base=45 SSE=2849.69017
+k=4 base=46 SSE=2849.69017
+k=5 base=42 SSE=2442.78922
+k=5 base=43 SSE=2442.84634
+k=5 base=44 SSE=2442.77161
+k=5 base=45 SSE=2443.07312
+k=5 base=46 SSE=2442.84634
+k=6 base=42 SSE=2164.11977
+k=6 base=43 SSE=2164.86957
+k=6 base=44 SSE=2164.55980
+k=6 base=45 SSE=2164.66573
+k=6 base=46 SSE=2164.74085
+k=7 base=42 SSE=1941.23092
+k=7 base=43 SSE=1941.47723
+k=7 base=44 SSE=1941.47723
+k=7 base=45 SSE=1941.19228
+k=7 base=46 SSE=1941.39139
+k=8 base=42 SSE=1779.74793
+k=8 base=43 SSE=1779.73183
+k=8 base=44 SSE=1779.79198
+k=8 base=45 SSE=1779.73212
+k=8 base=46 SSE=1779.73212

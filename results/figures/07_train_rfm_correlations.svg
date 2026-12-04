@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1100" height="650" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1100 650" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1100" height="650"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-650)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1100" height="650" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="36" y="612" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(5%,9%,16%); stroke:none;" transform="translate(0,1224) scale(1,-1)">Correlation between train log-standardized RFM features</text>
+			<text x="36" y="586" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,1172) scale(1,-1)">Pearson correlation; association does not imply causation.</text>
+			<text x="369.342" y="490" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,980) scale(1,-1)">Recency</text>
+			<text x="258.68399999999997" y="415" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,830) scale(1,-1)">Recency</text>
+			<rect x="335" y="355" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,25%,25%); fill-rule: evenodd;"/>
+			<text x="373.459" y="405" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,810) scale(1,-1)">1.00</text>
+			<rect x="450" y="355" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,56%,89%); fill-rule: evenodd;"/>
+			<text x="485.62850000000003" y="405" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,810) scale(1,-1)">-0.54</text>
+			<rect x="565" y="355" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(68%,63%,90%); fill-rule: evenodd;"/>
+			<text x="600.6285" y="405" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,810) scale(1,-1)">-0.46</text>
+			<text x="479.674" y="490" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,980) scale(1,-1)">Frequency</text>
+			<text x="249.348" y="300" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,600) scale(1,-1)">Frequency</text>
+			<rect x="335" y="240" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,56%,89%); fill-rule: evenodd;"/>
+			<text x="370.62850000000003" y="290" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,580) scale(1,-1)">-0.54</text>
+			<rect x="450" y="240" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,25%,25%); fill-rule: evenodd;"/>
+			<text x="488.459" y="290" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,580) scale(1,-1)">1.00</text>
+			<rect x="565" y="240" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,41%,41%); fill-rule: evenodd;"/>
+			<text x="603.459" y="290" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,580) scale(1,-1)">0.77</text>
+			<text x="596.672" y="490" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,980) scale(1,-1)">Monetary</text>
+			<text x="253.344" y="185" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,370) scale(1,-1)">Monetary</text>
+			<rect x="335" y="125" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(68%,63%,90%); fill-rule: evenodd;"/>
+			<text x="370.62850000000003" y="175" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,350) scale(1,-1)">-0.46</text>
+			<rect x="450" y="125" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,41%,41%); fill-rule: evenodd;"/>
+			<text x="488.459" y="175" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,350) scale(1,-1)">0.77</text>
+			<rect x="565" y="125" width="115" height="115" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,25%,25%); fill-rule: evenodd;"/>
+			<text x="603.459" y="175" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,350) scale(1,-1)">1.00</text>
+			<text x="36" y="20" style="font-family: Times-Roman; font-size: 9px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,40) scale(1,-1)">Computed on the same 3,145 train customers used for clustering.</text>
+		</g>
+	</g>
+</svg>

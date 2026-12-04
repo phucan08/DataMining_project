@@ -1,0 +1,94 @@
+HUONG DAN DUA GOI WEKA ONLINE RETAIL LEN REPOSITORY
+Ngay kiem tra: 2026-12-04
+
+1. Noi dung
+
+Goi ZIP chua cac tep du an hien co: source, configs, docs, report, tests,
+data/raw, data/processed va toan bo results (ke ca nhat ky console.log).
+Ba manifest goc duoc giu nguyen:
+  data/processed/prepared_manifest.json
+  results/experiments/experiment_manifest.json
+  results/final_delivery_manifest.json
+source_metadata.json, final_evaluation_lock.json va evaluation_receipt.json
+cung duoc giu nguyen. package_manifest.json la bang ke moi cho viec dong goi;
+khong thay the bat ky manifest thuc nghiem nao.
+
+data/processed duoc kem theo vi final_evaluation_lock.json khoa ca du lieu nay.
+Thieu chung se khong the kiem chung ban ket qua da chot.
+experiment_manifest.json ghi final_test_scored=false vi no la anh chup o giai
+doan train/validation. Trang thai final test sau do duoc ghi trong receipt va
+final_delivery_manifest.json. Khong sua co false trong manifest lich su.
+
+Khong chay lai train, prepare_data hay final test de 'tao du' tep. Neu viec
+kiem tra bao sai hash/Thieu tep, lay lai dung tep goc tu nhom hoac ban sao luu.
+
+2. Kiem tra sau khi giai nen (Python 3.11+; khong can cai thu vien)
+
+Mo PowerShell tai thu muc goc vua giai nen:
+  python -B scripts/package_repository.py --verify-only
+
+Lenh chi doc va doi chieu SHA-256; khong train, cham diem hay sua manifest.
+package_manifest.json liet ke duong dan, dung luong va SHA-256 cua moi tep
+duoc dong goi, tru chinh no de tranh vong lap tu bam.
+
+3. Dua vao repository cua nhom
+
+Thu muc nguon hien tai khong co .git: khong biet remote/branch, chua commit/push.
+Hay clone repository that cua nhom vao mot thu muc rieng bang URL nhom cung cap.
+Kiem tra git status --short truoc khi ghep tep. Backup/stash/commit cac thay doi
+dang lam. Doi chieu cac tep trung ten truoc khi chep; dung ghi de ket qua moi
+hon hoac khac hash. Giai nen ZIP vao mot thu muc rieng de kiem tra truoc.
+
+Chep cac thu muc va tep trong ZIP vao root repository, gom ca .gitignore va
+.gitattributes. Khong chep .git, .venv, build hay _delivery tu may nguon.
+Nen dung Git CLI/GitHub Desktop de dua thu muc len, khong upload nguyen ZIP vao
+code repository. ZIP la phuong tien van chuyen, khong thay the cau truc thu muc.
+
+.gitignore da mo ngoai le cho hai tep raw, 17 tep processed va console.log.
+.gitattributes giu nguyen byte cua tep da khoa, tranh doi LF/CRLF lam sai hash.
+Neu thay quy tac .gitignore/.gitattributes cua repo co san, hop nhat quy tac
+cua nhom truoc; neu sua bat ky tep trong goi, can tao lai package_manifest.json
+bang lenh o muc 5 (khong thay doi cac manifest goc).
+
+Tai root repository, chay:
+  python -B scripts/package_repository.py --verify-only
+  git add -- .gitattributes .gitignore data results configs src scripts tests docs report notebooks slides README.md TODO.md Ecommerce_Project_TODO.md requirements.in requirements-audit.lock.txt requirements-experiments-python.lock.txt UPLOAD_GUIDE.txt package_manifest.json
+  git diff --cached --stat
+  git status --short
+
+Kiem tra danh sach da stage co du raw, processed, results va manifest; khong co
+.venv, cache, build hay ZIP giao hang. Dung git diff --cached de xem thay doi.
+Chi khi dung bo tep can giao, chay:
+  git commit -m "Add verified manifests, raw data and frozen WEKA results"
+  git push
+
+Neu branch chua co upstream, dung lenh push dung remote/branch cua nhom.
+Goi nay khong tu tao repository, stage, commit hoac push.
+Voi repo da theo doi tep tu truoc, .gitattributes khong tu doi lai index cu.
+Sau khi commit, nen clone ban vua push sang thu muc moi va chay lai
+python -B scripts/package_repository.py --verify-only de kiem tra round-trip.
+
+4. Giay phep va dung luong
+
+Dataset: CC BY 4.0; giu data/raw/DATA_LICENSE.txt va source_metadata.json.
+Nguon: https://archive.ics.uci.edu/dataset/352/online+retail
+Dieu khoan: https://creativecommons.org/licenses/by/4.0/
+Khong tu gan giay phep dataset cho source code/bao cao cua nhom.
+
+Khong tep du an nao vuot 25 MiB tai thoi diem kiem tra. Hai tep raw moi tep
+khoang 22.62 MiB. Ban dong goi ZIP tong co the lon hon 25 MiB; hay giai nen
+va commit tung tep bang Git, hoac dung Release neu can chia se nguyen ZIP.
+GitHub: upload qua trinh duyet toi da 25 MiB/tep; Git canh bao tren 50 MiB,
+chan tren 100 MiB. Nguon kiem tra 2026-12-04:
+https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+
+5. Dong goi lai khi can (khong tai tao ket qua)
+
+  python -B scripts/package_repository.py
+
+Lenh kiem tra tat ca manifest goc truoc, tao package_manifest.json, ZIP moi
+trong _delivery va tep SHA-256 cua ZIP. Neu ten ZIP da ton tai, lenh dung lai
+thay vi ghi de. Thu muc _delivery bi Git bo qua. Moi byte trong ZIP duoc doc
+lai va doi chieu sau khi nen. Khong dua moi truong ao, cache, build, tep tam,
+WEKA JAR hoac khoa truy cap vao goi. Chi cac thu muc du an quy dinh trong
+script duoc xet de dong goi.

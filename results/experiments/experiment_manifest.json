@@ -1,0 +1,249 @@
+{
+  "raw_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "prepared_manifest_sha256": "50c8da9c5c873c463a1b299ff1b2dd1a7a99e7e64cbfb58296eea4f739b9aefc",
+  "protocol_sha256": "92dfe6c84a04cc0a9f6bab807f1657851e18cad4777d6dafabd418de71e1bc69",
+  "weka_jar_sha256": "621054b25a950e5c61c04e859d0ca5fad5bde55435a1a4633144389d44ec52d5",
+  "final_test_scored": false,
+  "files": [
+    {
+      "path": "results\\tables\\models\\association_algorithm_checks.csv",
+      "bytes": 213,
+      "sha256": "3cc841377568f3d5f225ff2a6de282071fabf94960ac3fef195cbd6efbb70f3c"
+    },
+    {
+      "path": "results\\tables\\models\\association_validation_grid.csv",
+      "bytes": 1369,
+      "sha256": "9093aac9542d3a15232dc461e9276b7313702d65cc20a48e42692d2e66f8c86b"
+    },
+    {
+      "path": "results\\tables\\models\\cluster_assignments_train.csv",
+      "bytes": 345842,
+      "sha256": "ab13477c1cca373fb1f91a6321b53faf7b0cb80ce983b690761b1a297575f428"
+    },
+    {
+      "path": "results\\tables\\models\\cluster_profiles.csv",
+      "bytes": 402,
+      "sha256": "e8d7e61c2bbe38f72743e1433eb73c7913e54b9dfe28f987e62f4abc83c10ecf"
+    },
+    {
+      "path": "results\\tables\\models\\clustering_k_comparison.csv",
+      "bytes": 824,
+      "sha256": "f75447a3da962010c06bcc375418273e785ec1fa198a9dc6b4506505b779b9db"
+    },
+    {
+      "path": "results\\tables\\models\\clustering_seed_scores.csv",
+      "bytes": 2299,
+      "sha256": "0eb61e2392aaae47a5069ad0f6393f098c09f8f50b25252967910c92c61fd040"
+    },
+    {
+      "path": "results\\tables\\models\\experiment_summary.json",
+      "bytes": 1984,
+      "sha256": "31cd3d55969ee28362dcad2e95a6657ecf4db41ea3a144b7a89f676b950e9fb9"
+    },
+    {
+      "path": "results\\tables\\models\\global_identified_rules.csv",
+      "bytes": 95627,
+      "sha256": "40918e042d115c6268be99dfe296d86597d110be2535c97dc1d36b1b7c431414"
+    },
+    {
+      "path": "results\\tables\\models\\paired_algorithm_checks.csv",
+      "bytes": 135,
+      "sha256": "d326319c929737fdae1e0bb236a81353a7267ace6c8e07907a9e39cf7f44705b"
+    },
+    {
+      "path": "results\\tables\\models\\Segment_1_rules.csv",
+      "bytes": 118635,
+      "sha256": "8018026805c74c5a1a01a85997637fc381026bbfc3fbc98bd309d4df0d52bca2"
+    },
+    {
+      "path": "results\\tables\\models\\Segment_2_rules.csv",
+      "bytes": 45789,
+      "sha256": "9d88bbb0769ee4cbd44e133b0d86c13d2655c314979d47482a7c213b05bb9ef1"
+    },
+    {
+      "path": "results\\tables\\models\\segment_comparison_metadata.json",
+      "bytes": 428,
+      "sha256": "c8dfdfdd4e65076d103372a4cda9129ea0083c83c8e7e85099ccce63fb17ed96"
+    },
+    {
+      "path": "results\\tables\\models\\segment_rule_summary.csv",
+      "bytes": 194,
+      "sha256": "df07d6d58dcba23556e6f9abd760487c70d680b9aa9cfb792284cb07e0c6fd0d"
+    },
+    {
+      "path": "results\\tables\\models\\segment_vs_global_validation.csv",
+      "bytes": 327,
+      "sha256": "e8b39e9b820c8ce5123bb638b037e4675f7c465ddd295ec00dca07bf2dee9ba5"
+    },
+    {
+      "path": "results\\tables\\models\\selected_global_rules.csv",
+      "bytes": 155834,
+      "sha256": "aaf8aeb7fb51341c6ad4a31a27381700fdd76308dc9041219d0b83b069b8b74b"
+    },
+    {
+      "path": "results\\tables\\models\\selected_rule_config.json",
+      "bytes": 821,
+      "sha256": "c4a16ad166af8bbd6ad1174ed1ef20962236a676343249227d3766230b20fe9f"
+    },
+    {
+      "path": "results\\models\\selected_kmeans_metadata.json",
+      "bytes": 965,
+      "sha256": "b30755ea8d42dcf3e261acab1210aef6b1eccbc222558fd44e723f98d8d98691"
+    },
+    {
+      "path": "results\\models\\selected_weka_kmeans.model",
+      "bytes": 17546,
+      "sha256": "74b4e35366c40afdf9a14ee373ba3081cbcc0b1538656a3eef40ccffe12ede86"
+    },
+    {
+      "path": "results\\figures\\01_monthly_purchases.png",
+      "bytes": 106871,
+      "sha256": "479a98b4e77d457c41d363da60590c8a5ee1997bcbe3653164d531e6e1485f18"
+    },
+    {
+      "path": "results\\figures\\01_monthly_purchases.svg",
+      "bytes": 23175,
+      "sha256": "827ec0e348fe07890e95e35689c0c6f6a8603f2f50098ad74e25066000b14d2d"
+    },
+    {
+      "path": "results\\figures\\02_train_top_products.png",
+      "bytes": 88211,
+      "sha256": "0743a095f7395e50770dc8dde8c9908d84393ea9cc03c0222d09d53e9b25b3fb"
+    },
+    {
+      "path": "results\\figures\\02_train_top_products.svg",
+      "bytes": 9264,
+      "sha256": "d054e507365ba76684d752c48446a8e40971676278b408643db42ec678829ea4"
+    },
+    {
+      "path": "results\\figures\\03_basket_size_distribution.png",
+      "bytes": 62601,
+      "sha256": "f8e30922a1a7a3eedcc4bd5afd48304e4edceddd1cf9b489e587bc934dbdecbc"
+    },
+    {
+      "path": "results\\figures\\03_basket_size_distribution.svg",
+      "bytes": 9619,
+      "sha256": "71f2f17499a0d87be723d536713ae05d0d97fc233199d0dfc1134a62825450e2"
+    },
+    {
+      "path": "results\\figures\\04_country_concentration.png",
+      "bytes": 64263,
+      "sha256": "7f0a78e332590e287423be7e2ff298f2ee107b8429a9c0c71f8fb98ff6a3354c"
+    },
+    {
+      "path": "results\\figures\\04_country_concentration.svg",
+      "bytes": 10450,
+      "sha256": "49964f8b3fdecf7c25a2596bca64b95b21c3abac4c9adcb90d22c4739eb64313"
+    },
+    {
+      "path": "results\\figures\\05_train_rfm_distributions.png",
+      "bytes": 105184,
+      "sha256": "b8a978b9f171dfb0bb2f686e2cd339899b7482199da48e09b7cd2045bb08d74d"
+    },
+    {
+      "path": "results\\figures\\05_train_rfm_distributions.svg",
+      "bytes": 86253,
+      "sha256": "766097dbd7513d10af53df7297a8c63138d80aa233ffdf09fef9b234c5631d41"
+    },
+    {
+      "path": "results\\figures\\06_train_purchase_concentration.png",
+      "bytes": 98481,
+      "sha256": "c675e3087baba7746a48a8bef9c39a4e8b6eaad96fce181e9b6900f1c228408e"
+    },
+    {
+      "path": "results\\figures\\06_train_purchase_concentration.svg",
+      "bytes": 69960,
+      "sha256": "5969963e8de8292fc56133d7152ab03c90097a405230e5b901aa5aa0097c0b9b"
+    },
+    {
+      "path": "results\\figures\\07_train_rfm_correlations.png",
+      "bytes": 72822,
+      "sha256": "50d1229de48307e18cd8da3cef8cb2f9d0b252f911734cbaa9dc6bf15f625572"
+    },
+    {
+      "path": "results\\figures\\07_train_rfm_correlations.svg",
+      "bytes": 5595,
+      "sha256": "44005efe2c0869d6195746509432d0c74a2823d6c783c7fd6abc0b45bef41cc5"
+    },
+    {
+      "path": "results\\figures\\08_k_selection.png",
+      "bytes": 79951,
+      "sha256": "489dd399d6334b2b3a617804fdfda21e09bd549181b370b8544ee3e55ab4b40e"
+    },
+    {
+      "path": "results\\figures\\08_k_selection.svg",
+      "bytes": 13544,
+      "sha256": "f93e41288be7203316fffd85eeb5b698e5731b7e738e7ff62bc12283bf8b89f7"
+    },
+    {
+      "path": "results\\figures\\09_train_cluster_projection.png",
+      "bytes": 202992,
+      "sha256": "4a33bd0502fef014d6584bc6ced8be85d8b483a1244d22625af98a8841a48632"
+    },
+    {
+      "path": "results\\figures\\09_train_cluster_projection.svg",
+      "bytes": 562712,
+      "sha256": "506cf5c86677c03f1817c0e0a2e8b74ff15429b2f940e5fad104c19448b3d1d5"
+    },
+    {
+      "path": "results\\figures\\10_segment_profiles.png",
+      "bytes": 70142,
+      "sha256": "db3d43d312cbbced8b00118ee63b9ab9f3a11723d8ba84f70a807aa6671fd217"
+    },
+    {
+      "path": "results\\figures\\10_segment_profiles.svg",
+      "bytes": 15269,
+      "sha256": "6d06d588d72163d558ac2b74c9c182fd0ab5ed98c14702bb3b1d9f32bcda2f7a"
+    },
+    {
+      "path": "results\\figures\\11_rule_runtime.png",
+      "bytes": 66111,
+      "sha256": "42cdbb6c6a74aac159c484ef9929174d4ee42bb27d91c7ae73f00026af738797"
+    },
+    {
+      "path": "results\\figures\\11_rule_runtime.svg",
+      "bytes": 6698,
+      "sha256": "8b11642134a0ffe665f34c1f73de028537f7184dbfaa3784155b0269578f9672"
+    },
+    {
+      "path": "results\\figures\\12_validation_rule_selection.png",
+      "bytes": 79586,
+      "sha256": "2e716e2b6b5b6320b1b56546d749574180f990b9e659fba3dc5d95469cf16175"
+    },
+    {
+      "path": "results\\figures\\12_validation_rule_selection.svg",
+      "bytes": 8178,
+      "sha256": "93ca6ed6e2dad0f71c8fe9e24c88abe676a9e9b33abf552ceef983798f64344e"
+    },
+    {
+      "path": "results\\figures\\13_segment_rule_comparison.png",
+      "bytes": 68356,
+      "sha256": "a8c33831c50f3383f818e354c2b24ec949790245bfec8f4975cc409ce00399a2"
+    },
+    {
+      "path": "results\\figures\\13_segment_rule_comparison.svg",
+      "bytes": 5615,
+      "sha256": "e492ea7e6a4ca818dfd7c43d72a62c6956d96e04ec443554850b25d9542c29a3"
+    },
+    {
+      "path": "results\\figures\\14_invoice_value_distribution.png",
+      "bytes": 62854,
+      "sha256": "0faa1d9e316cd03fd5581bc56560d9b464a135b9e5271e0214c1601ce6a1ab71"
+    },
+    {
+      "path": "results\\figures\\14_invoice_value_distribution.svg",
+      "bytes": 37173,
+      "sha256": "f54a5e08ad0f3c47e3df3a388991a7055591f262fc9be52235a7730bcc775720"
+    },
+    {
+      "path": "results\\figures\\15_paired_subset_runtime.png",
+      "bytes": 58305,
+      "sha256": "44c033dceb8640376c9c2d3a37758bbe366d5bd1b679fc892716448cc68738b4"
+    },
+    {
+      "path": "results\\figures\\15_paired_subset_runtime.svg",
+      "bytes": 6658,
+      "sha256": "69d2891fd64d1b87a822339a1b1bc2e61c0d925f4f843ee6caf74d3c76b250db"
+    }
+  ]
+}

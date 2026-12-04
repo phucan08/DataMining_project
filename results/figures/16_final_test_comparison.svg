@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="650" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="650"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-650)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="650" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="36" y="612" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(5%,9%,16%); stroke:none;" transform="translate(0,1224) scale(1,-1)">Final test: frozen rules and customer segments</text>
+			<text x="36" y="586" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,1172) scale(1,-1)">2011-10-01 to 2011-12-09. One hidden product per invoice; no model refitting.</text>
+			<path d="M 85,180 L 575,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="68.0" y="177.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,354) scale(1,-1)">0</text>
+			<path d="M 85,257.5 L 575,257.5 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="68.0" y="254.5" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,509) scale(1,-1)">3</text>
+			<path d="M 85,335 L 575,335 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="68.0" y="332.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,664) scale(1,-1)">6</text>
+			<path d="M 85,412.5 L 575,412.5 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="68.0" y="409.5" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,819) scale(1,-1)">9</text>
+			<path d="M 85,490 L 575,490 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="63.0" y="487.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,974) scale(1,-1)">12</text>
+			<text x="85" y="525" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1050) scale(1,-1)">All eligible baskets (N=5,183)</text>
+			<text x="85" y="505" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1010) scale(1,-1)">HitRate@5 (%) with 95% customer-cluster bootstrap intervals</text>
+			<rect x="170.0" y="180" width="75.0" height="44.85819023731406" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+			<path d="M 207.5,215.758784 L 207.5,234.494053 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 199.5,215.758784 L 215.5,215.758784 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 199.5,234.494053 L 215.5,234.494053 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="190.49" y="244.4940525758483" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,488) scale(1,-1)">1.74%</text>
+			<text x="186.665" y="158" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,316) scale(1,-1)">Popularity</text>
+			<rect x="415.0" y="180" width="75.0" height="228.27834587433267" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,34%,4%); fill-rule: evenodd;"/>
+			<path d="M 452.5,387.55753 L 452.5,429.574559 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 444.5,387.55753 L 460.5,387.55753 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 444.5,429.574559 L 460.5,429.574559 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="435.49" y="439.5745588701342" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,879) scale(1,-1)">8.84%</text>
+			<text x="427.92" y="158" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,316) scale(1,-1)">Global rules</text>
+			<path d="M 685,180 L 1175,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="668.0" y="177.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,354) scale(1,-1)">0</text>
+			<path d="M 685,257.5 L 1175,257.5 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="668.0" y="254.5" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,509) scale(1,-1)">3</text>
+			<path d="M 685,335 L 1175,335 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="668.0" y="332.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,664) scale(1,-1)">6</text>
+			<path d="M 685,412.5 L 1175,412.5 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="668.0" y="409.5" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,819) scale(1,-1)">9</text>
+			<path d="M 685,490 L 1175,490 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="663.0" y="487.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,974) scale(1,-1)">12</text>
+			<text x="685" y="525" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1050) scale(1,-1)">Same train-profile cohort (N=3,579)</text>
+			<text x="685" y="505" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1010) scale(1,-1)">HitRate@5 (%) with 95% customer-cluster bootstrap intervals</text>
+			<rect x="729.1666666666666" y="180" width="75.0" height="56.300642637608235" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+			<path d="M 766.666667,223.405591 L 766.666667,250.102589 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 758.666667,223.405591 L 774.666667,223.405591 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 758.666667,250.102589 L 774.666667,250.102589 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="749.6566666666666" y="260.10258927114864" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,520) scale(1,-1)">2.18%</text>
+			<text x="745.8316666666666" y="158" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,316) scale(1,-1)">Popularity</text>
+			<rect x="892.5" y="180" width="75.0" height="227.36797988264868" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,34%,4%); fill-rule: evenodd;"/>
+			<path d="M 930,380.646904 L 930,433.891084 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 922,380.646904 L 938,380.646904 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 922,433.891084 L 938,433.891084 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="912.99" y="443.8910839967418" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,887) scale(1,-1)">8.80%</text>
+			<text x="892.645" y="158" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,316) scale(1,-1)">Global (identified)</text>
+			<rect x="1055.8333333333333" y="180" width="75.0" height="228.8115861041257" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(1%,58%,41%); fill-rule: evenodd;"/>
+			<path d="M 1093.333333,384.159417 L 1093.333333,435.511028 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 1085.333333,384.159417 L 1101.333333,384.159417 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 1085.333333,435.511028 L 1101.333333,435.511028 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="1076.3233333333333" y="445.5110275966373" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,891) scale(1,-1)">8.86%</text>
+			<text x="1064.8633333333332" y="158" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,316) scale(1,-1)">Segment rules</text>
+			<text x="36" y="20" style="font-family: Times-Roman; font-size: 9px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,40) scale(1,-1)">Paired 2,000-resample bootstrap. Segment-global difference interval includes zero. Guest invoices are separate bootstrap units.</text>
+		</g>
+	</g>
+</svg>

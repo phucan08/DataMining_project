@@ -1,0 +1,103 @@
+{
+  "test_scored": true,
+  "models_refitted": false,
+  "test_baskets": 5572,
+  "eligible_all_baskets": 5183,
+  "eligible_train_profile_baskets": 3579,
+  "mask_seed": 42,
+  "recommendation_k": 5,
+  "bootstrap_replicates": 2000,
+  "metrics": [
+    {
+      "cohort": "all_baskets",
+      "method": "global_rules",
+      "eligible_baskets": 5183,
+      "hits": 458,
+      "hit_rate_at_5": 0.08836581130619332,
+      "recall_at_5": 0.08836581130619332,
+      "precision_at_5_fixed_denominator": 0.017673162261238665,
+      "rule_coverage": 0.8124638240401312,
+      "zero_rule_fallback_rate": 0.18753617595986882,
+      "short_recommendation_rate": 0.0,
+      "returned_recommendations": 25915,
+      "hidden_targets_outside_train_vocabulary": 743,
+      "bootstrap_units": 2734
+    },
+    {
+      "cohort": "all_baskets",
+      "method": "popularity",
+      "eligible_baskets": 5183,
+      "hits": 90,
+      "hit_rate_at_5": 0.01736446073702489,
+      "recall_at_5": 0.01736446073702489,
+      "precision_at_5_fixed_denominator": 0.003472892147404978,
+      "rule_coverage": 0.0,
+      "zero_rule_fallback_rate": 1.0,
+      "short_recommendation_rate": 0.0,
+      "returned_recommendations": 25915,
+      "hidden_targets_outside_train_vocabulary": 743,
+      "bootstrap_units": 2734
+    },
+    {
+      "cohort": "train_profile_customers",
+      "method": "global_identified_rules",
+      "eligible_baskets": 3579,
+      "hits": 315,
+      "hit_rate_at_5": 0.08801341156747695,
+      "recall_at_5": 0.08801341156747695,
+      "precision_at_5_fixed_denominator": 0.01760268231349539,
+      "rule_coverage": 0.719195305951383,
+      "zero_rule_fallback_rate": 0.28080469404861697,
+      "short_recommendation_rate": 0.0,
+      "returned_recommendations": 17895,
+      "hidden_targets_outside_train_vocabulary": 521,
+      "bootstrap_units": 1605
+    },
+    {
+      "cohort": "train_profile_customers",
+      "method": "popularity",
+      "eligible_baskets": 3579,
+      "hits": 78,
+      "hit_rate_at_5": 0.02179379715004191,
+      "recall_at_5": 0.02179379715004191,
+      "precision_at_5_fixed_denominator": 0.0043587594300083824,
+      "rule_coverage": 0.0,
+      "zero_rule_fallback_rate": 1.0,
+      "short_recommendation_rate": 0.0,
+      "returned_recommendations": 17895,
+      "hidden_targets_outside_train_vocabulary": 521,
+      "bootstrap_units": 1605
+    },
+    {
+      "cohort": "train_profile_customers",
+      "method": "segment_rules",
+      "eligible_baskets": 3579,
+      "hits": 317,
+      "hit_rate_at_5": 0.08857222687901649,
+      "recall_at_5": 0.08857222687901649,
+      "precision_at_5_fixed_denominator": 0.017714445375803297,
+      "rule_coverage": 0.7161218217379156,
+      "zero_rule_fallback_rate": 0.2838781782620844,
+      "short_recommendation_rate": 0.0,
+      "returned_recommendations": 17895,
+      "hidden_targets_outside_train_vocabulary": 521,
+      "bootstrap_units": 1605
+    }
+  ],
+  "contrasts": [
+    {
+      "cohort": "all_baskets",
+      "contrast": "global_rules minus popularity",
+      "estimate_difference": 0.07100135056916843,
+      "ci95_lower": 0.06340030246361153,
+      "ci95_upper": 0.07892860781813679
+    },
+    {
+      "cohort": "train_profile_customers",
+      "contrast": "segment_rules minus global_identified_rules",
+      "estimate_difference": 0.0005588153115395345,
+      "ci95_lower": -0.004750040848425109,
+      "ci95_upper": 0.006001872713801487
+    }
+  ]
+}
