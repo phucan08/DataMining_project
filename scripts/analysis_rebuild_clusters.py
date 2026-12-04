@@ -15,9 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import shutil
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,19 +24,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.rfm_analysis import compare_assignments, load_train_rfm, name_segments  # noqa: E402
+from src.weka_local import run_bridge  # noqa: E402
 
 PROTOCOL = json.loads((ROOT / "configs/experiment_protocol.json").read_text(encoding="utf-8"))["clustering"]
 SELECTED_K = 2  # chosen in the project's validation stage; see docs/experiment_report.md
 OFFICIAL = ROOT / "results/tables/models/cluster_assignments_train.csv"
-
-
-def weka_paths() -> tuple[str, str, Path]:
-    jar = Path(os.environ.get("WEKA_JAR", Path.home() / "weka-3-8-6/weka.jar")).expanduser()
-    java = os.environ.get("JAVA_EXE") or shutil.which("java")
-    javac = os.environ.get("JAVAC_EXE") or shutil.which("javac")
-    if not (java and javac and jar.is_file()):
-        raise SystemExit(f"Need java, javac and the Weka jar (looked for {jar}). Set WEKA_JAR / JAVA_EXE / JAVAC_EXE.")
-    return java, javac, jar
 
 
 def main() -> None:
@@ -50,17 +39,8 @@ def main() -> None:
     inputs = ROOT / "build/weka_inputs/rfm_train_features.csv"
     if not inputs.exists():
         raise SystemExit("Missing build/weka_inputs/. Run: .venv/bin/python scripts/analysis_weka_inputs.py")
-    java, javac, jar = weka_paths()
-    classes = ROOT / "build/java"
-    classes.mkdir(parents=True, exist_ok=True)
-    subprocess.run([javac, "-encoding", "UTF-8", "-cp", str(jar), "-d", str(classes), str(ROOT / "src/WekaExperimentBridge.java")], check=True)
-
     runs = ROOT / "build/weka_runs/kmeans"
-    runs.parent.mkdir(parents=True, exist_ok=True)
-    with (runs.parent / "kmeans_console.log").open("w", encoding="utf-8") as log:
-        subprocess.run([java, "-Xmx2g", "--add-opens", "java.base/java.lang=ALL-UNNAMED", "-cp", f"{classes}{os.pathsep}{jar}",
-                        "WekaExperimentBridge", "clusters", str(inputs), str(runs), str(PROTOCOL["starts_per_seed"])],
-                       check=True, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT)
+    jar = run_bridge("clusters", inputs, runs, PROTOCOL["starts_per_seed"], log_path=runs.parent / "kmeans_console.log")
 
     seed = PROTOCOL["frozen_assignment_seed"]
     raw = pd.read_csv(runs / f"k{SELECTED_K}_seed{seed}_labels.csv").sort_values("row_index")
