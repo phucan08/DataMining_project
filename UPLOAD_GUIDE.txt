@@ -52,7 +52,7 @@ bang lenh o muc 5 (khong thay doi cac manifest goc).
 
 Tai root repository, chay:
   python -B scripts/package_repository.py --verify-only
-  git add -- .gitattributes .gitignore data results configs src scripts tests docs report notebooks slides README.md TODO.md Ecommerce_Project_TODO.md requirements.in requirements-audit.lock.txt requirements-experiments-python.lock.txt UPLOAD_GUIDE.txt package_manifest.json
+  git add -- .gitattributes .gitignore data results configs src scripts tests docs report notebooks slides README.md TODO.md  requirements.in requirements-audit.lock.txt requirements-experiments-python.lock.txt UPLOAD_GUIDE.txt package_manifest.json
   git diff --cached --stat
   git status --short
 

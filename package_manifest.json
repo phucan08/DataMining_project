@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "repository packaging of existing artifacts",
-  "created_at_utc": "2026-12-04T15:05:45.169421+00:00",
+  "created_at_utc": "2026-12-04T15:37:58.281259+00:00",
   "results_regenerated": false,
   "frozen_manifests_verified": [
     {
@@ -31,7 +31,7 @@
   ],
   "dataset_license": "CC BY 4.0",
   "dataset_citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33",
-  "git_metadata_present": false,
+  "git_metadata_present": true,
   "notes": [
     "Original manifests, lock, receipt and all scientific artifacts preserved byte for byte.",
     "Historical experiment_manifest final_test_scored=false is preserved; final receipt records completed testing.",
@@ -39,8 +39,8 @@
     "This inventory excludes itself to avoid a circular hash.",
     "Virtual environments, build, caches, temporary files and _delivery are excluded."
   ],
-  "file_count": 317,
-  "total_bytes_excluding_this_manifest": 78758147,
+  "file_count": 313,
+  "total_bytes_excluding_this_manifest": 78727070,
   "files": [
     {
       "path": ".gitattributes",
@@ -243,11 +243,6 @@
       "sha256": "44317ab642fbe0caa62253246156519492d01ce03c6b76562df9efb5b1c752aa"
     },
     {
-      "path": "Ecommerce_Project_TODO.md",
-      "size_bytes": 31023,
-      "sha256": "011730771f5a002c28b91ac394df9bcd1252ac8c138885758995ab5e5c29b976"
-    },
-    {
       "path": "notebooks/.gitkeep",
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -308,19 +303,9 @@
       "sha256": "94a6a4ffac191f2c436dfead375c09c27259244f44121f53201d569e3a9bcfe8"
     },
     {
-      "path": "results/experiments/global_rules/apriori_support0.01_rep0/benchmark.csv",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "path": "results/experiments/global_rules/apriori_support0.01_rep0/console.log",
       "size_bytes": 1050,
       "sha256": "05608d23616856efc695f48549046fe7e48dfa0c772da33e03bae2ea9625cd2e"
-    },
-    {
-      "path": "results/experiments/global_rules/apriori_support0.02_rep0/benchmark.csv",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "results/experiments/global_rules/apriori_support0.02_rep0/console.log",
@@ -371,11 +356,6 @@
       "path": "results/experiments/global_rules/apriori_support0.05_rep2/console.log",
       "size_bytes": 1110,
       "sha256": "5d9afde9cda7c9d5960c5d08fed26e1940ff7dac5732868b23f7487030248245"
-    },
-    {
-      "path": "results/experiments/global_rules/benchmark.csv",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "results/experiments/global_rules/benchmark_status.csv",
@@ -1444,8 +1424,8 @@
     },
     {
       "path": "scripts/package_repository.py",
-      "size_bytes": 9197,
-      "sha256": "759c108c5e48805c827e1d40f8c4cb12b7994599873eb9efdf7d1a7bf99b0e8e"
+      "size_bytes": 9168,
+      "sha256": "7cd78f40c1cc64f0dcf743141f80e360f77f2ffcd350c2f150b3e9acc0634fab"
     },
     {
       "path": "scripts/prepare_data.py",
@@ -1624,8 +1604,8 @@
     },
     {
       "path": "UPLOAD_GUIDE.txt",
-      "size_bytes": 4902,
-      "sha256": "72837f68e8c11de842e560ffbf089a3a72ab68dbb9ca320fb0d40ce7831cd2de"
+      "size_bytes": 4877,
+      "sha256": "7803435c0cff7dcaf48c1d7ec8f7fbc38ffee33dfe8b3462f4dcf75a43f1cee2"
     }
   ]
 }

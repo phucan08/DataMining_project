@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ('configs', 'data/raw', 'data/processed', 'docs', 'notebooks',
            'report', 'results', 'scripts', 'slides', 'src', 'tests')
 ROOT_FILES = ('.gitignore', '.gitattributes', 'README.md', 'TODO.md',
-              'Ecommerce_Project_TODO.md', 'requirements.in',
+              'requirements.in',
               'requirements-audit.lock.txt', 'requirements-experiments-python.lock.txt',
               'UPLOAD_GUIDE.txt')
 MANIFEST = 'package_manifest.json'
