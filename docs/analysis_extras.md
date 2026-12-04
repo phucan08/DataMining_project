@@ -100,3 +100,74 @@ For presentation, `rule_review_shortlist.csv` lists the 15 strongest rules. It k
 1. Run `.venv/bin/python scripts/analysis_rebuild_rules.py --compare`.
 2. If they are identical, run `scripts/analysis_rule_review.py` with no flag. Outputs then go to `results/` with product names filled in.
 3. If they differ, use the official files and update this section.
+
+## B3. Threshold sensitivity of the global rules
+
+**Script:** `scripts/analysis_threshold_sensitivity.py` · **Logic:** `src/threshold_sensitivity.py` · **Tests:** `tests/test_threshold_sensitivity.py`
+
+This addresses the TODO item "Save … threshold-sensitivity figures". It is post-hoc: the frozen model (1% support, 2 items, confidence 0.3) is unchanged, and test is never read.
+
+```bash
+.venv/bin/python scripts/analysis_weka_inputs.py               # once
+.venv/bin/python scripts/analysis_threshold_sensitivity.py     # about 1 minute
+```
+
+**Outputs:**
+- Figures: `results/figures/23_threshold_support_sensitivity.svg`, `24_threshold_confidence_sensitivity.svg` and `25_threshold_inner_check.svg`.
+- Tables: `results/tables/analysis/threshold_protocol_grid.csv`, `threshold_sensitivity_sweeps.csv` and `threshold_sensitivity_summary.csv`.
+- Weka pools go to `build/weka_runs/` and are not committed.
+
+**Method:**
+- One FP-Growth pool is mined at 0.3% support and capped at 3 items.
+  - Unbounded mining at 0.3% runs out of 4 GB of memory.
+  - At 0.5%, the capped and unbounded pools are identical (37,820 rules).
+- A rule at any higher support is exactly a pool rule whose joint count is at least ceil(support × N). This gives every rule set without mining again.
+- Every count is re-verified in Python.
+- 0.3% is the lowest support used. At 0.2% the pool has 2.15M rules, and its count floor (23) is almost the protocol's absolute minimum of 20.
+
+**Check before anything else:** the script first rebuilds the 18-configuration protocol grid and stops unless it matches the experiment report. It matches on all of these:
+- 3,242 / 218 / 0 rules at 1% / 2% / 5%
+- selected configuration 1%, 2 items, confidence 0.3
+- 738 rules
+- 405 / 2,944 = 13.76%
+- popularity baseline 82 / 2,944
+
+### Findings
+
+| Minimum support (2-item rules, confidence 0.3) | Rules | Validation HitRate@5 | Coverage | Inner holdout HitRate@5 |
+|---|---:|---:|---:|---:|
+| 0.3% (below the grid) | 8,903 | 18.82% | 95.6% | 17.75% |
+| 0.5% (below the grid) | 2,665 | 17.09% | 93.2% | 17.06% |
+| **1% (selected)** | **738** | **13.76%** | **84.3%** | **13.56%** |
+| 2% | 153 | 7.47% | 60.9% | 8.90% |
+| 5% | 0 | 2.79% (popularity only) | 0% | — |
+
+**1. Support is the threshold that matters, and the selected 1% is at the edge of the grid** (Figure 23).
+- HitRate@5 rises steadily as support falls and only levels off around 0.3–0.35%.
+- The 1% grid value was the lowest one tried, so the protocol could not see this.
+
+**2. The trend is not specific to the validation months** (Figure 25).
+- The same procedure was repeated inside train only, mining on Dec 2010–May 2011 and scoring on Jun–Jul 2011 (2,743 baskets).
+- It gives almost the same curve: 13.56% at 1% and 17.75% at 0.3%.
+- So the gain from lower support is a stable property of this data, not an artefact of the months used for selection.
+
+**3. Confidence matters much less near the chosen value** (Figure 24).
+- At 1% support, lowering confidence from 0.3 to 0.1 adds only 10 hits (13.76% → 14.10%). Every value from 0.1 to 0.3 is within 0.5 points of the best.
+- Above 0.3, coverage and HitRate fall together, to 9.27% at 0.5 and 4.55% at 0.7.
+- 0.3 is a sound choice.
+
+**4. 3-item rules do not earn their size.**
+- From 0.5% to 2% support, 3-item rules score within half a point of 2-item rules, sometimes slightly above, while using 1.1–5× as many rules.
+- At the selected 1% they score lower (13.32% vs 13.76%).
+- At 0.3% they need 124,742 rules against 8,903 and score lower on both periods.
+- This agrees with the 2-item choice and with B2 finding 5.
+
+**5. Lower support has costs.**
+- There are about 12× more rules at 0.3%, each with as few as 34 supporting train baskets.
+- B2 showed that rules with thin evidence are the ones most likely to weaken later.
+
+### What this does and does not mean
+
+- **It does not change the frozen model or the final test result.** Scoring a lower-support model on test now would be choosing after seeing the data, so this analysis deliberately does not do it.
+- **It is a limitation and a future-work item for the report:** "the protocol's support grid stopped at 1%, which turned out to be the edge of the useful range. A pre-registered grid down to about 0.3% would probably have found a stronger model, with about 5 points more HitRate@5 on two separate later periods."
+- **The rule model's lead over popularity holds at every support up to 4%.** The 1% choice was conservative, not wrong.
