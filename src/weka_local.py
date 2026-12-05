@@ -20,15 +20,26 @@ def weka_paths() -> tuple[str, str, Path]:
     return java, javac, jar
 
 
-def run_bridge(mode: str, *args, log_path: Path) -> Path:
-    """Compile the bridge into build/java, then run one mode with its output sent to log_path. Returns the jar used."""
-    java, javac, jar = weka_paths()
+def compile_java(*sources: str) -> Path:
+    """Compile the given src/*.java files into build/java. Returns the Weka jar used."""
+    _, javac, jar = weka_paths()
     CLASSES.mkdir(parents=True, exist_ok=True)
     subprocess.run([javac, "-encoding", "UTF-8", "-cp", str(jar), "-d", str(CLASSES),
-                    str(ROOT / "src/WekaExperimentBridge.java")], check=True)
+                    *(str(ROOT / "src" / name) for name in sources)], check=True)
+    return jar
+
+
+def java_command(main_class: str, *args, heap: str = "2g", jvm_options=()) -> list[str]:
+    java, _, jar = weka_paths()
+    return [java, f"-Xmx{heap}", *jvm_options, "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+            "-cp", f"{CLASSES}{os.pathsep}{jar}", main_class, *map(str, args)]
+
+
+def run_bridge(mode: str, *args, log_path: Path) -> Path:
+    """Compile the bridge into build/java, then run one mode with its output sent to log_path. Returns the jar used."""
+    jar = compile_java("WekaExperimentBridge.java")
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("w", encoding="utf-8") as log:
-        subprocess.run([java, "-Xmx2g", "--add-opens", "java.base/java.lang=ALL-UNNAMED",
-                        "-cp", f"{CLASSES}{os.pathsep}{jar}", "WekaExperimentBridge", mode, *map(str, args)],
-                       check=True, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT)
+        subprocess.run(java_command("WekaExperimentBridge", mode, *args), check=True, stdout=log,
+                       stderr=subprocess.STDOUT, cwd=ROOT)
     return jar
