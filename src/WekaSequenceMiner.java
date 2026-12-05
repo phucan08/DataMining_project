@@ -42,6 +42,11 @@ public class WekaSequenceMiner {
     }
 
     public static void main(String[] args) throws Exception {
+        run(args);
+    }
+
+    /** Runs GSP; returns the output file. Called by main and by DataMiningFramework. */
+    public static Path run(String[] args) throws Exception {
         Locale.setDefault(Locale.US);
         Map<String, String> o = new LinkedHashMap<>();
         for (int i = 0; i + 1 < args.length; i += 2) o.put(args[i].replaceFirst("^--", ""), args[i + 1]);
@@ -73,5 +78,6 @@ public class WekaSequenceMiner {
         if (o.containsKey("model")) weka.core.SerializationHelper.write(Paths.get(o.get("model")).toAbsolutePath().toString(), gsp);
         System.out.printf(Locale.US, "GSP: %s, build %.1f ms -> %s%n", result.lines().filter(l -> l.startsWith("Total number")).findFirst().orElse("?"),
                 buildMs, out);
+        return out;
     }
 }

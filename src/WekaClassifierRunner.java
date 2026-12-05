@@ -39,7 +39,8 @@ import weka.filters.unsupervised.attribute.Remove;
  * The class attribute is the last one unless --class is given.
  *
  * Outputs in --out:
- *   <METHOD>.model             the classifier fitted on the whole training file (Weka binary serialization)
+ *   <METHOD>.model             the classifier fitted on the whole training file, plus the training header
+ *                              (Weka binary serialization, the format Weka's Explorer saves and loads)
  *   <METHOD>_<label>_report.txt  Weka's summary, per-class details and confusion matrix (CV, and test if given)
  *   metrics.csv                one row per evaluation (appended): CV pooled over repeat 0, and the test file;
  *                              build/predict times are means per fold over all repeats
@@ -149,6 +150,11 @@ public class WekaClassifierRunner {
     }
 
     public static void main(String[] args) throws Exception {
+        run(args);
+    }
+
+    /** Runs one method; returns the label used in metrics.csv. Called by main and by DataMiningFramework. */
+    public static String run(String[] args) throws Exception {
         Locale.setDefault(Locale.US);
         Map<String, String> o = parse(args);
         String method = o.get("method").toUpperCase(Locale.ROOT);
@@ -222,7 +228,8 @@ public class WekaClassifierRunner {
         model.buildClassifier(train);
         double buildMs = (System.nanoTime() - start) / 1e6;
         Path modelFile = out.resolve(method + ".model");
-        SerializationHelper.write(modelFile.toString(), model);
+        // Model plus the training header, as Weka's Explorer saves it, so predictions can check the columns.
+        SerializationHelper.writeAll(modelFile.toString(), new Object[]{model, new Instances(train, 0)});
         report.append(String.format(Locale.US, "Full training fit: %.1f ms, saved to %s%n%n", buildMs, modelFile));
         if (method.contains("DECISIONTREE")) report.append(model).append('\n');
 
@@ -256,5 +263,6 @@ public class WekaClassifierRunner {
         Files.writeString(out.resolve(method + "_" + label + "_report.txt"), report.toString(), StandardCharsets.UTF_8);
         System.out.printf(Locale.US, "%s %s: CV accuracy %.4f, F1(%s) %.4f, AUC %.4f; build %.1f ms; model %s%n", label, method,
                 cv.pctCorrect() / 100, train.classAttribute().value(positive), cv.fMeasure(positive), cv.areaUnderROC(positive), buildMs, modelFile);
+        return label;
     }
 }
