@@ -76,7 +76,7 @@ def build_data() -> dict:
 
 
 def run_models() -> pd.DataFrame:
-    compile_java("WekaClassifierRunner.java")
+    compile_java("WekaClassifierRunner.java", "SegmentedClassifier.java")
     frames = []
     for feature_set in FEATURE_SETS:
         out = OUT / feature_set

@@ -79,3 +79,92 @@ On the later snapshot, trained on the full train snapshot, the best is Random fo
 - With three RFM features, the simple models do best. Random forest overfits them a little.
 - The extra features help Random forest but not J48 or Naive Bayes in CV. They are the starting point for the Step 3 improvement experiments.
 - Times are from one JVM per method on this laptop. The first folds include JVM warm-up, so treat small differences in milliseconds as noise.
+
+## Step 3: improvement experiments
+
+**Script:** `scripts/run_improvement.py` (about 10 minutes; finished configurations are reused) · **Design and statistics:** `src/classifier_improvement.py` · **Tests:** `tests/test_classifier_improvement.py` · **Cluster-then-classify:** `src/SegmentedClassifier.java`
+
+```bash
+.venv/bin/python scripts/run_improvement.py
+.venv/bin/python scripts/run_improvement.py --report-only   # tables and figure from existing runs
+```
+
+**Outputs:**
+- `results/tables/classification/improvement_{summary,comparisons,later,folds}.csv` and `improvement_selection.json`
+- `results/figures/31_classification_improvement.svg`
+- One model per configuration in `results/classification/improvement/`
+
+### Design (fixed in code before the runs)
+
+- **22 configurations:**
+  - Each method on RFM alone.
+  - RFM plus one feature group: activity (tenure, invoices in the last 90 days, mean gap between invoices), basket (average basket value, average products per basket, distinct products), country, or the K-means segment.
+  - All features.
+  - **Cluster-then-classify:** one model per K-means segment on RFM, through `SEGMENTED_<METHOD>`. This is the brief's "improve by clustering".
+  - The majority baseline.
+- **Evaluation:** 10 × 10-fold stratified CV on the train snapshot. Every configuration gets the same 100 folds (seeds 42–51), so the comparisons are paired.
+- **Statistics:**
+  - Primary metric: AUC of `yes`. Accuracy and F1 are tested too.
+  - Comparisons use the corrected resampled t-test (Nadeau & Bengio, 2003), the test Weka's Experimenter uses. Plain t-tests on repeated CV are far too optimistic because the training sets overlap.
+  - p-values are Holm-adjusted within each family: feature groups, clustering, and algorithms.
+- **Selection rule:** the highest mean CV AUC wins. The later snapshot is reported for every configuration but used for nothing.
+- **Note on AUC values:** the AUCs here are means of per-fold AUCs. They are a little lower than the pooled AUC that Weka prints for one CV run, e.g. 0.724 vs 0.740 for the decision tree on RFM.
+
+### Results (mean over 100 folds)
+
+| Model | Accuracy | Precision | Recall | F1 | AUC [corrected 95% CI] | Build ms | Predict ms |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Baseline | 51.7% | 0.517 | 1.000 | 0.682 | 0.500 | 2 | 0.2 |
+| **Decision tree · rfm (Step 2)** | 69.2% | 0.708 | 0.690 | 0.698 | 0.724 [0.701, 0.748] | 9 | 0.3 |
+| Naive Bayes · rfm | 69.3% | 0.721 | 0.663 | 0.690 | 0.757 [0.739, 0.774] | 7 | 0.4 |
+| **Naive Bayes · full (selected)** | 69.0% | 0.745 | 0.610 | 0.670 | 0.758 [0.741, 0.776] | 8 | 0.5 |
+| Random forest · rfm | 65.7% | 0.673 | 0.658 | 0.665 | 0.718 [0.699, 0.738] | 313 | 14.9 |
+| Random forest · full | 67.2% | 0.686 | 0.673 | 0.679 | 0.732 [0.714, 0.749] | 538 | 12.3 |
+
+All 22 rows are in `improvement_summary.csv` and Figure 31.
+
+### Findings
+
+**1. The algorithm is the improvement; the extra features and the clusters are not.**
+- **Naive Bayes vs decision tree:**
+  - On RFM: +0.032 AUC (Holm p = 0.001).
+  - On all features: +0.026 AUC (Holm p = 0.001).
+  - Accuracy is the same, about 69%.
+- **Random forest:** about the same AUC as the decision tree, but 3.5 points lower accuracy on RFM (Holm p = 0.002). It is also about 40 times slower to build and predict.
+  - With only three features, its random feature choice at each split has little to choose from, and its fully grown trees overfit.
+
+**2. No feature group gives a significant gain** after the Holm adjustment, for any method.
+- The largest effects are the basket features:
+  - decision tree +0.015 AUC (raw p = 0.08)
+  - random forest +0.012 AUC (raw p = 0.05)
+- All features for random forest: +0.014 AUC (raw p = 0.04, Holm 0.61).
+- Naive Bayes changes by at most 0.003 with any group.
+
+**3. Clustering does not improve the classifiers.**
+- **Segment as a feature:** changes AUC by at most 0.0014 for every method.
+- **One model per segment:**
+  - decision tree +0.019 AUC (raw p = 0.035, Holm p = 0.10, not significant)
+  - Naive Bayes −0.006
+  - random forest 0.000
+- **Why:** the K=2 segment is a coarse summary of the same three RFM values the classifiers already see, so it adds no new information. Splitting the data also halves the training set for each model.
+- This is the same pattern as the rule experiments (B4): segment rules did not beat global rules either.
+
+**4. The selected model trades recall for precision.**
+- The pre-stated rule selects **Naive Bayes on all features**: AUC 0.758 against 0.724 for the Step 2 tree.
+  - Difference +0.034, corrected 95% CI [+0.016, +0.053], p = 0.0004.
+- Accuracy is unchanged (−0.2 points, p = 0.82).
+- F1 at the default 0.5 threshold is lower (−0.028, p = 0.001): it finds fewer of the returning customers (recall 0.61 vs 0.69), but more of its "yes" predictions are right (precision 0.745 vs 0.708).
+- So its gain is in **ranking** customers by likelihood to return, which is what AUC measures. That is the useful property for targeting a campaign at the top-scored customers. For a fixed yes/no decision, the threshold would need to be lowered.
+- Naive Bayes on RFM alone is statistically indistinguishable: AUC 0.757, and its F1 is no worse than the tree's (p = 0.55). It is the simpler choice if fewer inputs are preferred.
+
+**5. The later snapshot agrees.**
+- Trained on the whole train snapshot and scored once on customers at 2011-09-10:
+  - selected model: AUC 0.747, accuracy 66.5%
+  - Step 2 tree: AUC 0.692, accuracy 67.8%
+  - baseline: accuracy 56.9%
+- Random forest with basket features scores highest there (AUC 0.796), but it ranked only 12th in CV. Choosing it now would mean selecting on the check set, so it is reported as a lead for future work, not as the result.
+
+**6. Run time.**
+- Naive Bayes and the decision tree build in under 20 ms and predict 315 customers in under 1 ms.
+- Random forest takes 300–540 ms to build and 11–15 ms to predict, single-threaded on this laptop.
+- For this data size, the fast models are also the best models.
