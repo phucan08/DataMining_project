@@ -13,19 +13,27 @@ import weka.classifiers.AbstractClassifier;
 import weka.classifiers.Classifier;
 import weka.classifiers.Evaluation;
 import weka.classifiers.bayes.NaiveBayes;
+import weka.classifiers.meta.FilteredClassifier;
 import weka.classifiers.rules.ZeroR;
 import weka.classifiers.trees.J48;
 import weka.classifiers.trees.RandomForest;
 import weka.core.Instances;
 import weka.core.SerializationHelper;
 import weka.core.converters.ConverterUtils.DataSource;
+import weka.filters.unsupervised.attribute.Remove;
 
 /**
  * Classification runner: 10-fold cross-validation, timing, a saved model named after the method, optional test file.
  *
  * Usage:
- *   WekaClassifierRunner --method DECISIONTREE|NAIVEBAYES|RANDOMFOREST|BASELINE --train <file> --out <dir>
- *                        [--test <file>] [--folds 10] [--seed 42] [--class <attribute>] [--positive <value>] [--label <text>]
+ *   WekaClassifierRunner --method <METHOD> --train <file> --out <dir>
+ *                        [--test <file>] [--folds 10] [--repeats 1] [--seed 42] [--class <attribute>] [--positive <value>]
+ *                        [--keep a,b,c] [--segment-attribute segment] [--label <text>]
+ *
+ * METHOD: DECISIONTREE, NAIVEBAYES, RANDOMFOREST, BASELINE, or SEGMENTED_<one of the first three> (one model per value
+ * of --segment-attribute, see SegmentedClassifier). --keep limits the features a model uses; it is applied inside the
+ * model (FilteredClassifier + Remove), so the saved model still reads the full file. --repeats runs repeated CV with
+ * seeds seed, seed+1, ...; repeat 0 is identical to Weka's `-x <folds> -s <seed>`.
  *
  * Files may be ARFF or CSV (Weka's DataSource picks the loader by extension); paths may be absolute or relative.
  * The class attribute is the last one unless --class is given.
@@ -33,14 +41,16 @@ import weka.core.converters.ConverterUtils.DataSource;
  * Outputs in --out:
  *   <METHOD>.model             the classifier fitted on the whole training file (Weka binary serialization)
  *   <METHOD>_<label>_report.txt  Weka's summary, per-class details and confusion matrix (CV, and test if given)
- *   metrics.csv                one row per evaluation (appended), with build and prediction times
+ *   metrics.csv                one row per evaluation (appended): CV pooled over repeat 0, and the test file;
+ *                              build/predict times are means per fold over all repeats
+ *   <METHOD>_<label>_folds.csv  one row per repeat and fold: accuracy, precision, recall, F1, AUC, build and predict ms
  *   <METHOD>_<label>_test_predictions.csv  per-instance test predictions, if --test is given
  *
  * Cross-validation reproduces Evaluation.crossValidateModel (randomize with the seed, stratify, trainCV/testCV), but
  * runs the folds explicitly so model building and prediction can be timed separately.
  */
 public class WekaClassifierRunner {
-    static Classifier make(String method, int seed) {
+    static Classifier base(String method, int seed) {
         switch (method) {
             case "DECISIONTREE": {
                 J48 tree = new J48();  // C4.5, Weka defaults: confidence 0.25, min 2 instances per leaf
@@ -60,8 +70,33 @@ public class WekaClassifierRunner {
             case "BASELINE":
                 return new ZeroR();  // always predicts the majority class of the training data
             default:
-                throw new IllegalArgumentException("Unknown method " + method + ". Use DECISIONTREE, NAIVEBAYES, RANDOMFOREST or BASELINE.");
+                throw new IllegalArgumentException("Unknown method " + method
+                        + ". Use DECISIONTREE, NAIVEBAYES, RANDOMFOREST, BASELINE or SEGMENTED_<method>.");
         }
+    }
+
+    static Classifier make(String method, int seed, Instances header, String keep, String segmentAttribute) throws Exception {
+        boolean segmented = method.startsWith("SEGMENTED_");
+        Classifier model = base(segmented ? method.substring("SEGMENTED_".length()) : method, seed);
+        if (keep != null) {
+            String[] names = keep.split(",");
+            int[] indices = new int[names.length + 1];
+            for (int i = 0; i < names.length; i++) {
+                if (header.attribute(names[i].trim()) == null) throw new IllegalArgumentException("--keep: no attribute " + names[i]);
+                indices[i] = header.attribute(names[i].trim()).index();
+            }
+            indices[names.length] = header.classIndex();
+            Remove remove = new Remove();
+            remove.setAttributeIndicesArray(indices);
+            remove.setInvertSelection(true);  // keep the listed attributes and the class, remove the rest
+            FilteredClassifier filtered = new FilteredClassifier();
+            filtered.setFilter(remove);
+            filtered.setClassifier(model);
+            filtered.setDoNotCheckForModifiedClassAttribute(true);
+            model = filtered;
+        }
+        if (segmented) model = new SegmentedClassifier(model, segmentAttribute, 30);
+        return model;
     }
 
     static Map<String, String> parse(String[] args) {
@@ -126,47 +161,70 @@ public class WekaClassifierRunner {
         Instances train = load(o.get("train"), o.get("class"));
         if (train.classAttribute().numValues() != 2) throw new IllegalArgumentException("This runner reports binary metrics; the class needs two values.");
         int positive = positiveIndex(train, o.get("positive"));
-        make(method, seed);  // fail fast on an unknown method
+        int repeats = Integer.parseInt(o.getOrDefault("repeats", "1"));
+        String keep = o.get("keep");
+        String segmentAttribute = o.getOrDefault("segment-attribute", "segment");
+        Classifier described = make(method, seed, train, keep, segmentAttribute);  // fails fast on a bad method or --keep
 
         StringBuilder report = new StringBuilder();
-        report.append("Method: ").append(method).append(" (").append(make(method, seed).getClass().getName()).append(")\n");
-        report.append("Options: ").append(String.join(" ", ((AbstractClassifier) make(method, seed)).getOptions())).append("\n");
+        report.append("Method: ").append(method).append(" (").append(described.getClass().getName()).append(")\n");
+        if (described instanceof AbstractClassifier)
+            report.append("Options: ").append(String.join(" ", ((AbstractClassifier) described).getOptions())).append("\n");
+        report.append("Features: ").append(keep == null ? "all" : keep).append("\n");
         report.append("Train: ").append(Paths.get(o.get("train")).toAbsolutePath().normalize()).append(" (")
-              .append(train.numInstances()).append(" instances, ").append(train.numAttributes() - 1).append(" features)\n\n");
+              .append(train.numInstances()).append(" instances, ").append(train.numAttributes() - 1).append(" attributes)\n\n");
 
         // Cross-validation, as Evaluation.crossValidateModel does it, with build and prediction timed per fold.
-        Random random = new Random(seed);
-        Instances shuffled = new Instances(train);
-        shuffled.randomize(random);
-        shuffled.stratify(folds);
-        Evaluation cv = new Evaluation(shuffled);
+        // Repeat r uses Random(seed + r); the pooled Evaluation (report, metrics.csv) is repeat 0, equal to Weka's -x/-s.
+        Evaluation cv = new Evaluation(train);
         double cvBuildMs = 0, cvPredictMs = 0;
-        for (int fold = 0; fold < folds; fold++) {
-            Instances fit = shuffled.trainCV(folds, fold, random);
-            Instances held = shuffled.testCV(folds, fold);
-            cv.setPriors(fit);
-            Classifier model = make(method, seed);
-            long start = System.nanoTime();
-            model.buildClassifier(fit);
-            cvBuildMs += (System.nanoTime() - start) / 1e6;
-            start = System.nanoTime();
-            cv.evaluateModel(model, held);
-            cvPredictMs += (System.nanoTime() - start) / 1e6;
+        Path foldFile = out.resolve(method + "_" + label + "_folds.csv");
+        try (PrintWriter fw = new PrintWriter(Files.newBufferedWriter(foldFile, StandardCharsets.UTF_8))) {
+            fw.println("label,method,repeat,fold,train_instances,test_instances,accuracy,precision,recall,f1,auc,build_ms,predict_ms");
+            for (int repeat = 0; repeat < repeats; repeat++) {
+                Random random = new Random(seed + repeat);
+                Instances shuffled = new Instances(train);
+                shuffled.randomize(random);
+                shuffled.stratify(folds);
+                for (int fold = 0; fold < folds; fold++) {
+                    Instances fit = shuffled.trainCV(folds, fold, random);
+                    Instances held = shuffled.testCV(folds, fold);
+                    Classifier model = make(method, seed, train, keep, segmentAttribute);
+                    long start = System.nanoTime();
+                    model.buildClassifier(fit);
+                    double buildMs = (System.nanoTime() - start) / 1e6;
+                    Evaluation foldEval = new Evaluation(fit);
+                    start = System.nanoTime();
+                    foldEval.evaluateModel(model, held);
+                    double predictMs = (System.nanoTime() - start) / 1e6;
+                    cvBuildMs += buildMs;
+                    cvPredictMs += predictMs;
+                    fw.printf(Locale.US, "%s,%s,%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.3f,%.3f%n", label, method, repeat, fold,
+                            fit.numInstances(), held.numInstances(), foldEval.pctCorrect() / 100, foldEval.precision(positive),
+                            foldEval.recall(positive), foldEval.fMeasure(positive), foldEval.areaUnderROC(positive), buildMs, predictMs);
+                    if (repeat == 0) {
+                        cv.setPriors(fit);
+                        cv.evaluateModel(model, held);
+                    }
+                }
+            }
         }
-        appendMetrics(out, label, method, "cv" + folds, train, cv, positive, folds, cvBuildMs / folds, cvPredictMs / folds, o.get("train"), null);
+        int runs = folds * repeats;
+        appendMetrics(out, label, method, "cv" + folds, train, cv, positive, folds, cvBuildMs / runs, cvPredictMs / runs, o.get("train"), null);
         report.append(cv.toSummaryString("=== " + folds + "-fold cross-validation (seed " + seed + ") ===", false));
         report.append(cv.toClassDetailsString()).append(cv.toMatrixString()).append('\n');
-        report.append(String.format(Locale.US, "Mean per fold: build %.1f ms, predict %.1f ms%n%n", cvBuildMs / folds, cvPredictMs / folds));
+        report.append(String.format(Locale.US, "Mean per fold over %d repeat(s): build %.1f ms, predict %.1f ms; per-fold results in %s%n%n",
+                repeats, cvBuildMs / runs, cvPredictMs / runs, foldFile.getFileName()));
 
         // Final model on the whole training file, saved under the method's name.
-        Classifier model = make(method, seed);
+        Classifier model = make(method, seed, train, keep, segmentAttribute);
         long start = System.nanoTime();
         model.buildClassifier(train);
         double buildMs = (System.nanoTime() - start) / 1e6;
         Path modelFile = out.resolve(method + ".model");
         SerializationHelper.write(modelFile.toString(), model);
         report.append(String.format(Locale.US, "Full training fit: %.1f ms, saved to %s%n%n", buildMs, modelFile));
-        if (method.equals("DECISIONTREE")) report.append(model).append('\n');
+        if (method.contains("DECISIONTREE")) report.append(model).append('\n');
 
         if (o.containsKey("test")) {
             Instances test = load(o.get("test"), o.get("class"));
