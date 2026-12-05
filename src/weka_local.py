@@ -20,19 +20,32 @@ def weka_paths() -> tuple[str, str, Path]:
     return java, javac, jar
 
 
-def compile_java(*sources: str) -> Path:
+def gsp_jar() -> Path:
+    """Weka's generalizedSequentialPatterns package jar (not in weka.jar since 3.8). Override with GSP_JAR."""
+    default = Path.home() / "wekafiles/packages/generalizedSequentialPatterns/generalizedSequentialPatterns.jar"
+    jar = Path(os.environ.get("GSP_JAR", default)).expanduser()
+    if not jar.is_file():
+        raise SystemExit(f"Need the Weka GSP package jar (looked for {jar}). Install it with\n"
+                         "  java -cp weka.jar weka.core.WekaPackageManager -install-package generalizedSequentialPatterns\n"
+                         "or set GSP_JAR.")
+    return jar
+
+
+def compile_java(*sources: str, extra_jars=()) -> Path:
     """Compile the given src/*.java files into build/java. Returns the Weka jar used."""
     _, javac, jar = weka_paths()
     CLASSES.mkdir(parents=True, exist_ok=True)
-    subprocess.run([javac, "-encoding", "UTF-8", "-cp", str(jar), "-d", str(CLASSES),
+    classpath = os.pathsep.join([str(jar), *map(str, extra_jars)])
+    subprocess.run([javac, "-encoding", "UTF-8", "-cp", classpath, "-d", str(CLASSES),
                     *(str(ROOT / "src" / name) for name in sources)], check=True)
     return jar
 
 
-def java_command(main_class: str, *args, heap: str = "2g", jvm_options=()) -> list[str]:
+def java_command(main_class: str, *args, heap: str = "2g", jvm_options=(), extra_jars=()) -> list[str]:
     java, _, jar = weka_paths()
+    classpath = os.pathsep.join([str(CLASSES), str(jar), *map(str, extra_jars)])
     return [java, f"-Xmx{heap}", *jvm_options, "--add-opens", "java.base/java.lang=ALL-UNNAMED",
-            "-cp", f"{CLASSES}{os.pathsep}{jar}", main_class, *map(str, args)]
+            "-cp", classpath, main_class, *map(str, args)]
 
 
 def run_bridge(mode: str, *args, log_path: Path) -> Path:
