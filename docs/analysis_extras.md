@@ -265,3 +265,94 @@ Segment_2 is the smaller, less active group, and it loses from having its own ru
 - **When the official files arrive:**
   1. Run `.venv/bin/python scripts/analysis_rebuild_segment_rules.py --compare`.
   2. If they are identical, run `scripts/analysis_segment_rules.py` without `--rebuilt`. That writes to `results/`.
+
+## B5. Timing and memory: itemset mining versus rule generation
+
+**Scripts:** `scripts/analysis_benchmark.py`, `src/WekaTimingBench.java` · **Logic:** `src/benchmark_analysis.py` · **Tests:** `tests/test_benchmark_analysis.py`
+
+This addresses three TODO items:
+- "Time itemset mining separately from rule generation and document memory methods if measured."
+- "Explain identical Apriori/FP rules with different runtimes."
+- "memory benchmarking" in the report's list of undone work.
+
+It uses train data only. The numbers are specific to this machine: AMD Ryzen 7 5800H, 16 logical CPUs, 15 GB RAM, OpenJDK 25.0.5, Weka 3.8.6. They show how the two algorithms compare here, not universal speeds. The project's original timings were taken on a different machine with Weka 3.8.7.
+
+```bash
+.venv/bin/python scripts/analysis_weka_inputs.py     # once
+.venv/bin/python scripts/analysis_benchmark.py       # about 25 min (full-train Apriori at 1% runs to its 15-min limit)
+.venv/bin/python scripts/analysis_benchmark.py --quick          # a few minutes: matched subset, small sizes
+.venv/bin/python scripts/analysis_benchmark.py --report-only    # redraw from build/benchmark/runs.csv
+```
+
+**Outputs:**
+- Figures: `results/figures/29_benchmark_mining_vs_generation.svg` and `30_benchmark_scaling.svg`.
+- Tables: `results/tables/analysis/benchmark_{runs,summary,agreement,ratios}.csv` and `benchmark_environment.json`.
+
+### Method
+
+- **Same fits as the project.**
+  - `WekaTimingBench` configures Apriori and FP-Growth exactly as `WekaExperimentBridge.mine`.
+  - It builds the input table with the bridge's own `binaryData`.
+  - Each fit runs in a fresh JVM, as in `run_weka_fits.py`.
+  - Repeats alternate which algorithm goes first.
+- **Splitting the time.**
+  - Weka's `buildAssociations` is timed as a whole, which is what the project reported.
+  - Then only the rule-generation step is run again on the itemsets Weka just stored. For FP-Growth this is its public `generateRulesBruteForce`; for Apriori it is its `findRulesQuickly` step.
+  - Mining time = total − generation.
+  - A run is rejected unless the regenerated rule count equals Weka's.
+- **Memory, measured as JVM heap with `-XX:+UseSerialGC` and `-Xmx4g`.**
+  - *Peak heap* is the sum of heap-pool peaks during the fit. The peaks are reset after a full GC just before the fit. It includes garbage not yet collected, so it depends on the garbage collector and the heap size.
+  - *Held by model* is the heap still used after a full GC with the fitted model kept alive, minus the same figure before the fit.
+  - Neither figure includes JVM code or metaspace.
+- **Datasets.**
+  - The project's matched 500-invoice subset, at 2% and 5% support.
+  - All 11,044 train invoices, at 1%, 2% and 5%.
+  - Nested random subsets of 500–11,044 invoices at 2% support, to show scaling.
+  - Medians of 3–5 repeats.
+- **Timeouts.** Apriori on full train got 15 minutes instead of the protocol's 45 seconds, to see whether it finishes at all. A timeout skips the remaining repeats, as in the protocol.
+
+### Findings
+
+| Data, support | Algorithm | Median total | of which rule generation | Peak heap | Held by model | Itemsets / rules |
+|---|---|---:|---:|---:|---:|---|
+| 500 invoices, 2% | Apriori | 3.49 s | 7 ms | 108 MB | 12.5 MB | 636 / 1,112 |
+| 500 invoices, 2% | FP-Growth | 0.21 s | 2 ms | 33 MB | 1.0 MB | 636 / 1,112 |
+| Full train, 1% | Apriori | **not finished in 15 min** | — | — | — | — |
+| Full train, 1% | FP-Growth | 1.46 s | 4 ms | 168 MB | 1.7 MB | 1,989 / 4,270 |
+| Full train, 2% | Apriori | 47.9 s | 4 ms | 135 MB | 10.2 MB | 397 / 218 |
+| Full train, 2% | FP-Growth | 0.46 s | 1 ms | 88 MB | 0.8 MB | 397 / 218 |
+| Full train, 5% | Apriori | 0.24 s | 2 ms | 33 MB | 1.1 MB | 35 / 0 |
+| Full train, 5% | FP-Growth | 0.20 s | 0.1 ms | 36 MB | 0.8 MB | 35 / 0 |
+
+Rule counts here include rules of every length. The project's 3,242 / 218 / 0 count only rules with up to 3 items.
+
+**1. Almost all the time is itemset mining.**
+- Rule generation never takes more than 1.1% of a fit, and at most 7 ms.
+- So the difference between the algorithms is entirely in how they find frequent itemsets.
+
+**2. The results are identical; only the search differs.**
+- Wherever both algorithms finished (5 settings plus 6 subset sizes), they found exactly the same number of frequent itemsets and rules in every repeat.
+- B2/B3 already checked the rule contents and counts in Python.
+
+**3. FP-Growth is much faster where there is real work to do.**
+- 16× faster on the 500-invoice subset at 2%, and 104× on full train at 2%.
+- At 5% there are only 35–47 frequent itemsets, and both take about 0.2 s, which is mostly JVM start-up and warm-up.
+- At 1% on full train, Apriori did not finish in 15 minutes and used about 1 GB of resident memory. FP-Growth finished in 1.5 s.
+
+**4. Why the runtimes differ although the output is the same** (Figure 30).
+- Across the subset sizes, the number of frequent itemsets barely changes (393–695), yet Apriori's time grows with the number of baskets: 5.8 s at 1,000, 18 s at 4,000, 45 s at 11,044.
+- Apriori makes one pass over every basket for each itemset length, checking each candidate itemset against each basket, so its cost grows roughly with baskets × candidates.
+- FP-Growth reads the baskets twice to build a compressed prefix tree, then mines the tree. Its time stays between 0.23 and 0.44 s.
+- So the gap widens with data size, not with the size of the result.
+
+**5. Memory.**
+- At 2% support, Apriori keeps 9–13 MB of candidate tables after the fit; FP-Growth keeps about 1 MB.
+- At 2%, Apriori's peak heap is also 1.5–5× higher. At 5%, with only 35–47 itemsets, both are equal (about 30 MB).
+- FP-Growth's peak grows with the data (33 → 88 MB from 500 to 11,044 baskets at 2%), because the tree holds all baskets while mining.
+- Both are small next to the 2–4 GB heap. Memory was not the limiting factor; Apriori's time was.
+
+### For the report
+
+- The original timings (Apriori 3,841 ms vs FP-Growth 71.5 ms on the matched subset) and these (3,491 vs 213 ms) differ in absolute terms, but the conclusion is the same.
+- FP-Growth's higher figure here comes from fixed start-up cost, because every fit runs in a fresh JVM: about 0.16 s even when there are only 47 itemsets.
+- The report can now replace "separate mining/generation timing and memory were not measured" with the method and table above.
