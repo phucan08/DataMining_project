@@ -2,6 +2,39 @@
 
 These analyses add to the frozen results without changing them. Scripts write new files only. They never edit `results/tables/models/`, `results/tables/final_test/` or any file listed in the final-evaluation lock. Nothing here was used to select models.
 
+## Summary
+
+| Part | Question | Answer | Figures | Status |
+|---|---|---|---|---|
+| B1 | What do the RFM features and the two segments look like? | Heavily skewed features. One third of customers (Segment_1) place 69% of baskets and 80% of gross value | 17–19 | 17 final; 18–19 local rebuild |
+| B2 | Are the 738 selected rules sound? | 81% hold in validation. Ranking by lift alone picks fragile rules. 738 rules are 502 product pairs | 20–22 | Local rebuild |
+| B3 | How sensitive is the model to its thresholds? | Support matters and confidence barely does. The chosen 1% is at the grid edge: 0.3% scores about 5 points higher on two later periods | 23–25 | Final |
+| B4 | How do segment rules differ from global rules? | Mostly shared, with similar confidence (13 of 596 differ). Splitting hurts the smaller Segment_2 (p = 0.005) | 26–28 | Local rebuild |
+| B5 | Where does the time go, and why do Apriori and FP-Growth differ? | Over 98.9% is itemset mining. Same output; Apriori's time grows with the number of baskets. Memory is not the limit | 29–30 | Final (this machine) |
+
+**Status meanings:**
+- *Final*: the inputs are in the repository and the outputs are in `results/`.
+- *Local rebuild*: the official model files are not in the repository yet. The outputs are in `build/rebuilt/`. Each rebuild reproduces every documented count, and each section ends with the steps to follow when the official files arrive.
+
+**Run order from a fresh checkout** (needs `data/processed/`, Java and `weka.jar`):
+
+```bash
+.venv/bin/python scripts/analysis_weka_inputs.py
+.venv/bin/python scripts/analysis_rebuild_clusters.py
+.venv/bin/python scripts/analysis_rfm_clusters.py --assignments build/rebuilt/cluster_assignments_train.csv
+.venv/bin/python scripts/analysis_rebuild_rules.py
+.venv/bin/python scripts/analysis_rule_review.py --rules build/rebuilt/selected_global_rules.csv
+.venv/bin/python scripts/analysis_threshold_sensitivity.py
+.venv/bin/python scripts/analysis_rebuild_segment_rules.py
+.venv/bin/python scripts/analysis_segment_rules.py --rebuilt
+.venv/bin/python scripts/analysis_benchmark.py      # about 25 minutes
+.venv/bin/python -m pytest -q
+```
+
+**Known gap:** the analysis figures are SVG only. `scripts/verify_final_delivery.py` requires every figure in `results/figures/` to exist as both PNG and SVG. Before that check runs on a merged `results/`, convert them, for example with `magick -density 150 x.svg x.png`.
+
+A section for the project report is drafted in [`report/supplementary_analysis.md`](../report/supplementary_analysis.md).
+
 ## B1. RFM box plots and cluster overview
 
 **Script:** `scripts/analysis_rfm_clusters.py` · **Logic:** `src/rfm_analysis.py` · **Tests:** `tests/test_rfm_analysis.py`
