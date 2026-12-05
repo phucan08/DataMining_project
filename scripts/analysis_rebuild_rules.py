@@ -36,7 +36,7 @@ KEY = ["antecedent", "consequent", "count_a", "count_b", "count_ab", "n_transact
 def read_rules(path: Path) -> pd.DataFrame:
     return pd.read_csv(path, dtype={"antecedent": "string", "consequent": "string"})
 
-
+# atencedent: item A, consequent: item B, count_a: number of transactions containing A, count_b: number of transactions containing B, count_ab: number of transactions containing both A and B, n_transactions: total number of transactions
 def compare_rules(official: pd.DataFrame, rebuilt: pd.DataFrame) -> dict:
     a = official[KEY].astype({"antecedent": str, "consequent": str})
     b = rebuilt[KEY].astype({"antecedent": str, "consequent": str})

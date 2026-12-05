@@ -21,13 +21,14 @@ def load_train_rfm(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     baskets = pd.read_csv(root / "data/processed/baskets.csv", dtype={"InvoiceNo": "string", "CustomerID": "string"},
                           parse_dates=["InvoiceTimestamp"])
     policy = json.loads((root / "configs/cleaning_policy.json").read_text(encoding="utf-8"))
+    # recalculate the RFM using make_rfm from preprocessing.py, which is the same function used in prepare_data.py
     rfm, _, _ = make_rfm(baskets, policy)
     return rfm, baskets
 
 
 def box_stats(values, log1p: bool = True) -> dict:
     """Tukey box-plot statistics (1.5 x IQR whiskers), computed on the display scale.
-
+    Also, IQR = q3 - q1, and outliers are values beyond the whiskers.
     With log1p=True the quartiles and whiskers are computed on log1p(values), which is the scale
     the figure draws; reported *_raw fields convert them back to original units.
     """
@@ -36,6 +37,7 @@ def box_stats(values, log1p: bool = True) -> dict:
         raise ValueError("Cannot summarize an empty group.")
     if (raw < 0).any():
         raise ValueError("RFM values must be nonnegative.")
+    #log1p scale is used for boxplots because RFM values are highly skewed, and log1p helps visualize the distribution better.
     scale = np.log1p(raw) if log1p else raw
     q1, median, q3 = np.quantile(scale, [0.25, 0.5, 0.75])
     iqr = q3 - q1
