@@ -171,3 +171,97 @@ This addresses the TODO item "Save … threshold-sensitivity figures". It is pos
 - **It does not change the frozen model or the final test result.** Scoring a lower-support model on test now would be choosing after seeing the data, so this analysis deliberately does not do it.
 - **It is a limitation and a future-work item for the report:** "the protocol's support grid stopped at 1%, which turned out to be the edge of the useful range. A pre-registered grid down to about 0.3% would probably have found a stronger model, with about 5 points more HitRate@5 on two separate later periods."
 - **The rule model's lead over popularity holds at every support up to 4%.** The 1% choice was conservative, not wrong.
+
+## B4. Global versus segment rules: shared rules, group-specific rules, and real differences
+
+**Scripts:** `scripts/analysis_rebuild_segment_rules.py`, `scripts/analysis_segment_rules.py` · **Logic:** `src/segment_rule_comparison.py` · **Tests:** `tests/test_segment_rule_comparison.py`
+
+This addresses the TODO item "Compare common/group-specific rules and confidence/lift differences with sufficient evidence".
+- It uses train and validation only and changes no model.
+- The experiment report already shows that segment rules do not beat global rules (14.07% vs 14.51%). B4 explains why, rule by rule and basket by basket.
+
+**Status: local rebuild, Weka 3.8.6.** The official segment rule files are not in the repository yet.
+- The rebuild follows `scripts/segment_experiments.py` step by step, using the local K=2 labels from B1.
+- It reproduces §5 of the experiment report exactly:
+  - 10,075 / 6,955 / 3,120 train baskets
+  - 455 / 574 / 230 rules
+  - minimum counts 101 / 70 / 32
+  - 64 / 330 / 320 hits out of 2,274
+
+```bash
+.venv/bin/python scripts/analysis_weka_inputs.py               # once
+.venv/bin/python scripts/analysis_rebuild_clusters.py          # once (B1)
+.venv/bin/python scripts/analysis_rebuild_segment_rules.py     # -> build/rebuilt/segment_rules/
+.venv/bin/python scripts/analysis_segment_rules.py --rebuilt   # -> build/rebuilt/figures/26-28, tables/analysis/segment_*.csv
+```
+
+**Rules stated before looking at the results** (in `src/segment_rule_comparison.py`):
+- A rule's confidence is compared between segments only if its antecedent appears in at least 30 train baskets of **each** segment.
+- The test is a two-proportion z test. Results are corrected for testing 596 rules (Benjamini–Hochberg, FDR 5%).
+- A significant difference is then checked for the same direction in validation, if each segment has at least 10 validation baskets with the antecedent.
+
+### Findings
+
+**1. Most rules are shared** (Figure 26). 612 distinct rules appear across the three groups:
+
+| Selected in | Rules |
+|---|---:|
+| Global + Segment_1 + Segment_2 | 193 |
+| Global + Segment_1 | 253 |
+| Segment_1 only | 128 |
+| Segment_2 only | 29 |
+| Global + Segment_2 | 8 |
+| Global only | 1 |
+
+Of Segment_2's 230 rules, 193 are also Segment_1 rules. Segment_2 has few rules of its own.
+
+**2. "Group-specific" rules are mostly threshold effects, not different behaviour.**
+- 381 rules are selected in Segment_1 but not in Segment_2:
+  - 248 fail in Segment_2 only on the joint count, which is expected with 3,120 baskets against 6,955.
+  - 120 fail on both joint count and confidence.
+  - 13 fail on confidence only.
+- Of the 365 that can be tested, only **12** have a significantly different confidence.
+- The 37 rules selected only in Segment_2 fail in Segment_1 on count or confidence, but **none** differs significantly.
+
+**3. Where both segments have enough data, they agree closely** (Figure 27).
+- Of 596 testable rules, **13** (2%) differ significantly in confidence. All 13 are higher in Segment_1.
+- 10 of the 12 that can be checked keep that direction in validation.
+- The median difference is +0.04, with Segment_1 higher in 395 of 596 rules.
+- The real differences are concentrated:
+  - 4 of the 13 point to 20725 (LUNCH BAG RED RETROSPOT) and 4 to 20727.
+  - Example: 21931 → 20725 has 36% confidence in Segment_1 against 13% in Segment_2, and 42% vs 22% in validation.
+  - Frequent buyers combine these lunch bags with other products much more often.
+
+**4. Lift differs between segments mostly because base rates differ, so compare confidence instead.**
+- Log lift is highly correlated across segments (r = 0.93).
+- Even so, the median Segment_1 lift is only 0.76 times Segment_2's, although Segment_1 confidence is usually higher.
+- Lift divides by how common the consequent is within the group, and the consequents are more common in Segment_1 baskets: median 1.59 times as often, and more often for 84% of the rules.
+- Basket sizes are similar (19.7 vs 18.4 distinct products), so this is not a basket-size effect.
+
+**5. Basket by basket, segment rules change the list but rarely the outcome** (Figure 28).
+- On the same 2,274 validation baskets, the top-5 lists differ in 56% of baskets.
+- The hidden product is hit by:
+  - both methods in 292 baskets
+  - neither in 1,916
+  - only global rules in 38
+  - only segment rules in 28
+- The difference is not significant (exact McNemar p = 0.27).
+
+**6. The effect depends on the segment, and it cancels out in the total.**
+
+| Validation baskets | Only global hits | Only segment hits | McNemar p | Rule coverage, global → segment |
+|---|---:|---:|---:|---|
+| Segment_1 (1,570) | 13 | 20 | 0.30 | 79.3% → 80.3% |
+| Segment_2 (704) | 25 | 8 | 0.005 | 72.0% → 68.9% |
+
+Segment_2 is the smaller, less active group, and it loses from having its own rules. Its rule set has half as many rules (230 vs 455), so fewer baskets get any rule-based recommendation, and global rules win 25 to 8. Segment_1 may gain a little, but not significantly. This is a post-hoc subgroup result on validation, but the Segment_2 effect stays below 0.05 even after a Bonferroni correction for the three tests (0.014).
+
+### What this means for the report
+
+- RQ2's answer ("segments do not improve recommendations") has a clear cause:
+  - The two segments mostly buy the same pairs with similar confidence.
+  - Splitting the data mainly removes evidence from the smaller segment.
+- A better design would back off to global rules when a segment has no rule, or would mine segment rules only for the larger segment. That is future work and was not tested here.
+- **When the official files arrive:**
+  1. Run `.venv/bin/python scripts/analysis_rebuild_segment_rules.py --compare`.
+  2. If they are identical, run `scripts/analysis_segment_rules.py` without `--rebuilt`. That writes to `results/`.
