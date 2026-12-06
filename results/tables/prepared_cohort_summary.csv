@@ -1,0 +1,4 @@
+split,purchase_lines,invoices,product_ids,identified_customers,identified_invoices,single_item_baskets,new_identified_customer_ids_vs_train,invoices_with_no_train_customer_profile
+train,274949,11044,3564,3145,10075,898,0,969
+validation,82802,3157,2945,1769,3006,213,468,708
+test,164786,5572,3164,2559,5321,389,929,1719

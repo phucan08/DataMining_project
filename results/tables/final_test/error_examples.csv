@@ -1,0 +1,11 @@
+cohort,method,InvoiceNo,CustomerID,Segment,bootstrap_unit,target,target_unseen_in_train,target_outside_candidate_items,observed_products,recommendations,returned_count,hit,used_rule,CustomerGroup
+all_baskets,global_rules,569203,16353,Segment_1,customer:16353,79321,False,False,1,21212|85123A|22423|85099B|47566,5,0,1,train_profile_customers
+all_baskets,global_rules,569204,16591,,customer:16591,22207,False,False,9,22727|22726|22729|21485|21791,5,0,1,new_identified_customers
+all_baskets,global_rules,569205,16923,Segment_1,customer:16923,23328,True,True,38,82482|23206|23204|20725|22355,5,0,1,train_profile_customers
+all_baskets,global_rules,569206,15038,Segment_2,customer:15038,22071,False,False,18,84970L|22470|22423|85099B|47566,5,0,1,train_profile_customers
+all_baskets,global_rules,569207,17811,Segment_1,customer:17811,21533,False,False,15,22844|47566|85099B|22386|22470,5,0,1,train_profile_customers
+all_baskets,global_rules,569208,16693,Segment_2,customer:16693,23354,True,True,37,22666|21754|85123A|22629|22630,5,0,1,train_profile_customers
+all_baskets,global_rules,569209,16626,Segment_1,customer:16626,23284,False,False,2,85123A|22423|85099B|47566|20725,5,0,0,train_profile_customers
+all_baskets,global_rules,569210,13681,Segment_2,customer:13681,21985,False,False,19,22112|85123A|21485|22423|85099B,5,0,1,train_profile_customers
+all_baskets,global_rules,569211,15774,,customer:15774,22500,False,False,24,22835|22111|22423|85099B|47566,5,0,1,new_identified_customers
+all_baskets,global_rules,569214,14533,Segment_2,customer:14533,23366,True,True,8,85123A|22423|85099B|47566|20725,5,0,0,train_profile_customers

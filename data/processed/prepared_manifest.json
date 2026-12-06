@@ -1,0 +1,86 @@
+{
+  "raw_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "policy_sha256": "b217f5d90667d806df181d02b8b01650dc4b07c579dff594ff725a56755eb0fe",
+  "files": [
+    {
+      "name": "basket_items.csv.gz",
+      "size_bytes": 3029851,
+      "sha256": "6cc73562be6d2a1367e4cd9d74c2e7937c27d6a900bfe61650a5080c179d1ee3"
+    },
+    {
+      "name": "basket_matrix_metadata.json",
+      "size_bytes": 974,
+      "sha256": "67f3947b197f80c7cff6cc834cb72e9e02ac40f03d75dbdcd7b08ba0c287a5c8"
+    },
+    {
+      "name": "basket_test_coordinates.npz",
+      "size_bytes": 223497,
+      "sha256": "974f2859508f564b9ce973cdf8b6ef23c4867d287cf6993c1bc7f35f75329394"
+    },
+    {
+      "name": "basket_test_row_index.csv",
+      "size_bytes": 71346,
+      "sha256": "d3468ab0610161b78025bc2bc3a80fbc085fc809c38f3cc1eb8ff2347042c8a0"
+    },
+    {
+      "name": "basket_train_coordinates.npz",
+      "size_bytes": 432476,
+      "sha256": "0c015c6078ba8dd292424a0694e8eb3afb810e43ee333d5774c0fc3c68f00972"
+    },
+    {
+      "name": "basket_train_row_index.csv",
+      "size_bytes": 143526,
+      "sha256": "8e6ac9fcbcbe74504e151b2f3f600b0def60fbce30f1121ae5a73c2bf896e77a"
+    },
+    {
+      "name": "basket_validation_coordinates.npz",
+      "size_bytes": 125813,
+      "sha256": "cd422a8ec870404e4f5f34ef3dbe93e72d9524af2e9b1e08bcc5da94d4b0a907"
+    },
+    {
+      "name": "basket_validation_row_index.csv",
+      "size_bytes": 39951,
+      "sha256": "a8736c4e7056f5c331cad105e49c3a7178ac69d08e1e16762c1105619e03a43a"
+    },
+    {
+      "name": "baskets.csv",
+      "size_bytes": 1849678,
+      "sha256": "05cb565afb26d24cf16e400e09701a24892179b6da1c3422f4254aaa2e6d71ba"
+    },
+    {
+      "name": "excluded_lines.csv.gz",
+      "size_bytes": 456797,
+      "sha256": "3a49bc3742c0a50f314fa9e1871cf9382f5af3f971eee47b48ab2f001ee2a557"
+    },
+    {
+      "name": "product_catalog_train.csv",
+      "size_bytes": 153975,
+      "sha256": "8fbd44d0614ab0f9cef96ddb9c23fc26c2a5bd4109738f1be4836735a0f98b05"
+    },
+    {
+      "name": "purchase_lines.csv.gz",
+      "size_bytes": 11877162,
+      "sha256": "6b041b6894d58364d03b68a9cbb3a0d3b0a4db90a59491b1f2dcc629737f37fa"
+    },
+    {
+      "name": "returns_adjustments_raw.csv.gz",
+      "size_bytes": 234159,
+      "sha256": "38125acf1ebb525b5dcc7825a7472b47edce472862195be433f8650769d501ee"
+    },
+    {
+      "name": "rfm_train.csv",
+      "size_bytes": 156055,
+      "sha256": "5fd15099f5442a68899969b521edf7bc325a124611f55ab2f6f43f329fbcc5d1"
+    },
+    {
+      "name": "rfm_train_features.csv",
+      "size_bytes": 207822,
+      "sha256": "a7e0c3e3868629dc7554cc088f5578a0183e45a0d8f17a9cbd2d1778fd3b4ad2"
+    },
+    {
+      "name": "rfm_transform.json",
+      "size_bytes": 816,
+      "sha256": "f38377ea771fb6f5167f294039daf450f68f7b411de44d57ce967abb1eb053ce"
+    }
+  ]
+}

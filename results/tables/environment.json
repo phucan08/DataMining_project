@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-11-17T17:49:45.697376+00:00",
+  "python": "3.12.14",
+  "python_executable": "C:\\Users\\GIGABYTE\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "pandas": "3.0.1",
+    "numpy": "2.3.5",
+    "scikit-learn": null,
+    "mlxtend": null,
+    "matplotlib": null,
+    "seaborn": null,
+    "openpyxl": "3.1.5"
+  },
+  "ready": false,
+  "raw_audit_ready": true,
+  "sklearn_mlxtend_ready": false,
+  "weka_modeling_ready": true,
+  "modeling_ready": true,
+  "modeling_backend_used": "Weka 3.8.7 Java bridge"
+}

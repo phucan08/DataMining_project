@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1100" height="650" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1100 650" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1100" height="650"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-650)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1100" height="650" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="36" y="612" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(5%,9%,16%); stroke:none;" transform="translate(0,1224) scale(1,-1)">Validation masked-basket completion at K=5</text>
+			<text x="36" y="586" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,1172) scale(1,-1)">One hidden product per eligible invoice; includes hidden products unseen in train.</text>
+			<g transform="">
+				<path d="M 390,110 L 390,500 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 615.34321,110 L 615.34321,500 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 840.68642,110 L 840.68642,500 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<rect x="390.0" y="119.28571428571429" width="125.53086419753083" height="37.14285714285715" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<rect x="390.0" y="175.0" width="336.79012345679007" height="37.14285714285714" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<rect x="390.0" y="230.71428571428572" width="338.32098765432056" height="37.14285714285717" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<rect x="390.0" y="286.4285714285714" width="417.92592592592564" height="37.14285714285717" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<rect x="390.0" y="342.14285714285717" width="473.0370370370366" height="37.14285714285717" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<rect x="390.0" y="397.85714285714283" width="600.0987654320987" height="37.14285714285717" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<rect x="390.0" y="453.57142857142856" width="620.0" height="37.14285714285717" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,92%); fill-rule: evenodd;"/>
+					<g transform=""/>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 390,110 L 390,500 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 390,110 L 385,110 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,165.714286 L 385,165.714286 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,221.428571 L 385,221.428571 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,277.142857 L 385,277.142857 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,332.857143 L 385,332.857143 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,388.571429 L 385,388.571429 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,444.285714 L 385,444.285714 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 390,500 L 385,500 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,385,137.857143)">
+							<text x="-98.037" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">Train popularity baseline</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,385,193.571429)">
+							<text x="-169.37099999999998" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">support=0.02, length&lt;=2, confidence&gt;=0.3</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,385,249.285714)">
+							<text x="-169.37099999999998" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">support=0.02, length&lt;=3, confidence&gt;=0.3</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,385,305)">
+							<text x="-169.37099999999998" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">support=0.01, length&lt;=2, confidence&gt;=0.5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,385,360.714286)">
+							<text x="-169.37099999999998" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">support=0.01, length&lt;=3, confidence&gt;=0.5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,385,416.428571)">
+							<text x="-169.37099999999998" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">support=0.01, length&lt;=3, confidence&gt;=0.3</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,385,472.142857)">
+							<text x="-169.37099999999998" y="-3.6000000000000005" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-7) scale(1,-1)">support=0.01, length&lt;=2, confidence&gt;=0.3</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 390,110 L 1010,110 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 390,110 L 390,105 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 615.34321,110 L 615.34321,105 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 840.68642,110 L 840.68642,105 Z" style="stroke: rgb(58%,63%,72%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,390,105)">
+							<text x="-2.25" y="-9.0" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,615.34321,105)">
+							<text x="-2.25" y="-9.0" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,840.68642,105)">
+							<text x="-4.5" y="-9.0" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-18) scale(1,-1)">10</text>
+						</g>
+					</g>
+				</g>
+			</g>
+			<text x="390" y="525" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(5%,9%,16%); stroke:none;" transform="translate(0,1050) scale(1,-1)">Validation HitRate@5 (%)</text>
+			<text x="36" y="20" style="font-family: Times-Roman; font-size: 9px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,40) scale(1,-1)">Validation is used to choose parameters; these are selection results, not unbiased final-test estimates.</text>
+		</g>
+	</g>
+</svg>

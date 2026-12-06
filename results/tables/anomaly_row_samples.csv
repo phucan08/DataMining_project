@@ -1,0 +1,43 @@
+Issue,InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country,SourceRow
+noncancel_negative_quantity,536589,21777,,-10,2010-12-01 16:50:00,0.0,,United Kingdom,2408
+noncancel_negative_quantity,536764,84952C,,-38,2010-12-02 14:42:00,0.0,,United Kingdom,4349
+noncancel_negative_quantity,536996,22712,,-20,2010-12-03 15:30:00,0.0,,United Kingdom,7190
+noncancel_negative_quantity,536997,22028,,-20,2010-12-03 15:30:00,0.0,,United Kingdom,7191
+noncancel_negative_quantity,536998,85067,,-6,2010-12-03 15:30:00,0.0,,United Kingdom,7192
+noncancel_negative_quantity,537000,21414,,-22,2010-12-03 15:32:00,0.0,,United Kingdom,7194
+noncancel_negative_quantity,537001,21653,,-6,2010-12-03 15:33:00,0.0,,United Kingdom,7195
+noncancel_negative_quantity,537003,85126,,-2,2010-12-03 15:33:00,0.0,,United Kingdom,7197
+noncancel_negative_quantity,537004,21814,,-30,2010-12-03 15:34:00,0.0,,United Kingdom,7198
+noncancel_negative_quantity,537005,21692,,-70,2010-12-03 15:35:00,0.0,,United Kingdom,7199
+noncancel_negative_quantity,537006,21648,,-130,2010-12-03 15:36:00,0.0,,United Kingdom,7200
+noncancel_negative_quantity,537007,21172,,-80,2010-12-03 15:36:00,0.0,,United Kingdom,7201
+noncancel_negative_quantity,537008,21161,,-120,2010-12-03 15:37:00,0.0,,United Kingdom,7202
+noncancel_negative_quantity,537009,84534B,,-80,2010-12-03 15:38:00,0.0,,United Kingdom,7203
+noncancel_negative_quantity,537010,22162,,-40,2010-12-03 15:38:00,0.0,,United Kingdom,7204
+noncancel_negative_quantity,537011,22139,,-5,2010-12-03 15:38:00,0.0,,United Kingdom,7205
+noncancel_negative_quantity,537012,21535,,-12,2010-12-03 15:39:00,0.0,,United Kingdom,7206
+noncancel_negative_quantity,537013,35965,,-25,2010-12-03 15:40:00,0.0,,United Kingdom,7207
+noncancel_negative_quantity,537014,21040,,-20,2010-12-03 15:40:00,0.0,,United Kingdom,7208
+noncancel_negative_quantity,537015,37464,,-14,2010-12-03 15:41:00,0.0,,United Kingdom,7209
+negative_price,A563186,B,Adjust bad debt,1,2011-08-12 14:51:00,-11062.06,,United Kingdom,299985
+negative_price,A563187,B,Adjust bad debt,1,2011-08-12 14:52:00,-11062.06,,United Kingdom,299986
+zero_price,536414,22139,,56,2010-12-01 11:52:00,0.0,,United Kingdom,624
+zero_price,536545,21134,,1,2010-12-01 14:32:00,0.0,,United Kingdom,1972
+zero_price,536546,22145,,1,2010-12-01 14:33:00,0.0,,United Kingdom,1973
+zero_price,536547,37509,,1,2010-12-01 14:33:00,0.0,,United Kingdom,1974
+zero_price,536549,85226A,,1,2010-12-01 14:34:00,0.0,,United Kingdom,1989
+zero_price,536550,85044,,1,2010-12-01 14:34:00,0.0,,United Kingdom,1990
+zero_price,536552,20950,,1,2010-12-01 14:34:00,0.0,,United Kingdom,2026
+zero_price,536553,37461,,3,2010-12-01 14:35:00,0.0,,United Kingdom,2027
+zero_price,536554,84670,,23,2010-12-01 14:35:00,0.0,,United Kingdom,2028
+zero_price,536589,21777,,-10,2010-12-01 16:50:00,0.0,,United Kingdom,2408
+zero_price,536764,84952C,,-38,2010-12-02 14:42:00,0.0,,United Kingdom,4349
+zero_price,536765,84952C,,19,2010-12-02 14:43:00,0.0,,United Kingdom,4350
+zero_price,536941,22734,amazon,20,2010-12-03 12:08:00,0.0,,United Kingdom,6393
+zero_price,536942,22139,amazon,15,2010-12-03 12:08:00,0.0,,United Kingdom,6394
+zero_price,536995,35951,,57,2010-12-03 15:29:00,0.0,,United Kingdom,7189
+zero_price,536996,22712,,-20,2010-12-03 15:30:00,0.0,,United Kingdom,7190
+zero_price,536997,22028,,-20,2010-12-03 15:30:00,0.0,,United Kingdom,7191
+zero_price,536998,85067,,-6,2010-12-03 15:30:00,0.0,,United Kingdom,7192
+zero_price,536999,21421,,110,2010-12-03 15:32:00,0.0,,United Kingdom,7193
+zero_price,537000,21414,,-22,2010-12-03 15:32:00,0.0,,United Kingdom,7194

@@ -1,0 +1,134 @@
+{
+  "frozen_at_utc": "2026-11-17T18:07:20.554943+00:00",
+  "purpose": "final_test_evaluation_of_train_only_frozen_models_without_refitting",
+  "files": [
+    {
+      "path": "configs/cleaning_policy.json",
+      "sha256": "b217f5d90667d806df181d02b8b01650dc4b07c579dff594ff725a56755eb0fe"
+    },
+    {
+      "path": "configs/experiment_protocol.json",
+      "sha256": "92dfe6c84a04cc0a9f6bab807f1657851e18cad4777d6dafabd418de71e1bc69"
+    },
+    {
+      "path": "configs/final_evaluation_protocol.json",
+      "sha256": "2f5574fc1c8b74215265790c2a30c63a4cec5be3375645963f1b6a944edaa77f"
+    },
+    {
+      "path": "data/processed/basket_items.csv.gz",
+      "sha256": "6cc73562be6d2a1367e4cd9d74c2e7937c27d6a900bfe61650a5080c179d1ee3"
+    },
+    {
+      "path": "data/processed/basket_matrix_metadata.json",
+      "sha256": "67f3947b197f80c7cff6cc834cb72e9e02ac40f03d75dbdcd7b08ba0c287a5c8"
+    },
+    {
+      "path": "data/processed/basket_test_coordinates.npz",
+      "sha256": "974f2859508f564b9ce973cdf8b6ef23c4867d287cf6993c1bc7f35f75329394"
+    },
+    {
+      "path": "data/processed/basket_test_row_index.csv",
+      "sha256": "d3468ab0610161b78025bc2bc3a80fbc085fc809c38f3cc1eb8ff2347042c8a0"
+    },
+    {
+      "path": "data/processed/basket_train_coordinates.npz",
+      "sha256": "0c015c6078ba8dd292424a0694e8eb3afb810e43ee333d5774c0fc3c68f00972"
+    },
+    {
+      "path": "data/processed/basket_train_row_index.csv",
+      "sha256": "8e6ac9fcbcbe74504e151b2f3f600b0def60fbce30f1121ae5a73c2bf896e77a"
+    },
+    {
+      "path": "data/processed/basket_validation_coordinates.npz",
+      "sha256": "cd422a8ec870404e4f5f34ef3dbe93e72d9524af2e9b1e08bcc5da94d4b0a907"
+    },
+    {
+      "path": "data/processed/basket_validation_row_index.csv",
+      "sha256": "a8736c4e7056f5c331cad105e49c3a7178ac69d08e1e16762c1105619e03a43a"
+    },
+    {
+      "path": "data/processed/baskets.csv",
+      "sha256": "05cb565afb26d24cf16e400e09701a24892179b6da1c3422f4254aaa2e6d71ba"
+    },
+    {
+      "path": "data/processed/excluded_lines.csv.gz",
+      "sha256": "3a49bc3742c0a50f314fa9e1871cf9382f5af3f971eee47b48ab2f001ee2a557"
+    },
+    {
+      "path": "data/processed/prepared_manifest.json",
+      "sha256": "50c8da9c5c873c463a1b299ff1b2dd1a7a99e7e64cbfb58296eea4f739b9aefc"
+    },
+    {
+      "path": "data/processed/product_catalog_train.csv",
+      "sha256": "8fbd44d0614ab0f9cef96ddb9c23fc26c2a5bd4109738f1be4836735a0f98b05"
+    },
+    {
+      "path": "data/processed/purchase_lines.csv.gz",
+      "sha256": "6b041b6894d58364d03b68a9cbb3a0d3b0a4db90a59491b1f2dcc629737f37fa"
+    },
+    {
+      "path": "data/processed/returns_adjustments_raw.csv.gz",
+      "sha256": "38125acf1ebb525b5dcc7825a7472b47edce472862195be433f8650769d501ee"
+    },
+    {
+      "path": "data/processed/rfm_train.csv",
+      "sha256": "5fd15099f5442a68899969b521edf7bc325a124611f55ab2f6f43f329fbcc5d1"
+    },
+    {
+      "path": "data/processed/rfm_train_features.csv",
+      "sha256": "a7e0c3e3868629dc7554cc088f5578a0183e45a0d8f17a9cbd2d1778fd3b4ad2"
+    },
+    {
+      "path": "data/processed/rfm_transform.json",
+      "sha256": "f38377ea771fb6f5167f294039daf450f68f7b411de44d57ce967abb1eb053ce"
+    },
+    {
+      "path": "data/raw/Online Retail.xlsx",
+      "sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"
+    },
+    {
+      "path": "results/models/selected_kmeans_metadata.json",
+      "sha256": "b30755ea8d42dcf3e261acab1210aef6b1eccbc222558fd44e723f98d8d98691"
+    },
+    {
+      "path": "results/models/selected_weka_kmeans.model",
+      "sha256": "74b4e35366c40afdf9a14ee373ba3081cbcc0b1538656a3eef40ccffe12ede86"
+    },
+    {
+      "path": "results/tables/models/Segment_1_rules.csv",
+      "sha256": "8018026805c74c5a1a01a85997637fc381026bbfc3fbc98bd309d4df0d52bca2"
+    },
+    {
+      "path": "results/tables/models/Segment_2_rules.csv",
+      "sha256": "9d88bbb0769ee4cbd44e133b0d86c13d2655c314979d47482a7c213b05bb9ef1"
+    },
+    {
+      "path": "results/tables/models/cluster_assignments_train.csv",
+      "sha256": "ab13477c1cca373fb1f91a6321b53faf7b0cb80ce983b690761b1a297575f428"
+    },
+    {
+      "path": "results/tables/models/global_identified_rules.csv",
+      "sha256": "40918e042d115c6268be99dfe296d86597d110be2535c97dc1d36b1b7c431414"
+    },
+    {
+      "path": "results/tables/models/selected_global_rules.csv",
+      "sha256": "aaf8aeb7fb51341c6ad4a31a27381700fdd76308dc9041219d0b83b069b8b74b"
+    },
+    {
+      "path": "results/tables/models/selected_rule_config.json",
+      "sha256": "c4a16ad166af8bbd6ad1174ed1ef20962236a676343249227d3766230b20fe9f"
+    },
+    {
+      "path": "scripts/evaluate_final_test.py",
+      "sha256": "829dd435ea58a5c56fc8842e08228771d64e07659461e6d7dd6afffc7c8855a8"
+    },
+    {
+      "path": "src/final_evaluation.py",
+      "sha256": "652fe50e0e65953b03165965ec483f01ad0a22048c2ca66fc05aea899f62d480"
+    },
+    {
+      "path": "src/model_metrics.py",
+      "sha256": "4a8f29f8c10cec403545f7431fc82b35da5c055552b368a83a3a1516fae49adc"
+    }
+  ]
+}

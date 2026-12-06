@@ -1,4 +1,44 @@
 .venv/
-__pycache__/
-*.pyc
+.venv-audit/
+.venv-model/
 build/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tmp
+*.temp
+*.bak
+~$*
+data/raw/*.zip
+data/raw/*.xlsx
+data/processed/*
+!data/processed/.gitkeep
+*.log
+
+# Include the existing frozen delivery and its provenance logs.
+!data/raw/online_retail.zip
+!data/raw/Online Retail.xlsx
+!data/processed/prepared_manifest.json
+!data/processed/basket_items.csv.gz
+!data/processed/basket_matrix_metadata.json
+!data/processed/basket_test_coordinates.npz
+!data/processed/basket_test_row_index.csv
+!data/processed/basket_train_coordinates.npz
+!data/processed/basket_train_row_index.csv
+!data/processed/basket_validation_coordinates.npz
+!data/processed/basket_validation_row_index.csv
+!data/processed/baskets.csv
+!data/processed/excluded_lines.csv.gz
+!data/processed/product_catalog_train.csv
+!data/processed/purchase_lines.csv.gz
+!data/processed/returns_adjustments_raw.csv.gz
+!data/processed/rfm_train.csv
+!data/processed/rfm_train_features.csv
+!data/processed/rfm_transform.json
+!results/experiments/**/console.log
+
+# Local packaging output; upload the extracted contents, not the delivery zip.
+/_delivery/

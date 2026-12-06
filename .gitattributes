@@ -1,0 +1,21 @@
+# Preserve the exact bytes used by existing SHA-256 manifests on every OS.
+/data/** -text
+/results/** -text
+/configs/** -text
+/src/** -text
+/scripts/** -text
+/docs/** -text
+/report/** -text
+/README.md -text
+/TODO.md -text
+# The packaging inventory also hashes support files.
+/.gitattributes -text
+/.gitignore -text
+/package_manifest.json -text
+/UPLOAD_GUIDE.txt -text
+/Ecommerce_Project_TODO.md -text
+/requirements.in -text
+/requirements*.txt -text
+/tests/** -text
+/notebooks/** -text
+/slides/** -text

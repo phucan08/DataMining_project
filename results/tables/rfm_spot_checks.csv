@@ -1,0 +1,6 @@
+CustomerID,Recency,Frequency,MonetaryGBP,status
+12346,195,1,77183.6,reconciled_from_purchase_lines
+12347,53,4,2205.95,reconciled_from_purchase_lines
+12348,118,3,1167.24,reconciled_from_purchase_lines
+14646,12,33,135455.13,reconciled_from_purchase_lines
+18102,4,25,129551.31,reconciled_from_purchase_lines

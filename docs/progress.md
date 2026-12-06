@@ -1,8 +1,12 @@
-# Progress log — updated 2026-11-18
+# Progress log — updated 2026-11-28
 
 Milestones below are historical snapshots. A limitation at an earlier milestone does not describe the latest completed stage.
 
-## Latest milestone — final test and consolidated report
+## 2026-11-28 — Weka requirement confirmed
+
+The project owner confirmed that Weka is required. The Java bridge uses Weka 3.8.7 for Apriori, FP-Growth, and SimpleKMeans. Weka opened the RFM training ARFF with 3,145 rows and three attributes. Any Explorer GUI submission or demonstration requirement awaits the detailed rubric.
+
+## Final test and consolidated report — 2026-11-18
 
 - Freeze SHA-256 for data, 738 global rules, cohort/segment rules, models/scaler, and evaluator before scoring. No refitting or test-based threshold/K changes. Additional protocol recorded before scoring.
 - Test: 5,572 baskets, 5,183 eligible for one-item masking, 389 single-item baskets; 743 unseen targets remain in the denominator.

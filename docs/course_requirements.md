@@ -8,7 +8,8 @@ The assignment brief and grading rubric have not been provided. These are missin
 | Team size, names, student IDs | Not provided | Named responsibilities cannot yet be assigned |
 | Topic registration/approval | Not confirmed | The proposal remains a draft |
 | Rubric and mandatory deliverables | Not provided | Core scope follows the proposed plan |
-| Weka/Python; custom implementation or libraries | Not confirmed | The implemented workflow uses Python and Weka; acceptance needs confirmation |
+| Use of Weka | Confirmed by the project owner | Weka 3.8.7 runs Apriori, FP-Growth, and SimpleKMeans through the Java bridge |
+| Weka Explorer GUI, custom implementation and permitted supporting tools | Not confirmed | Confirm any required GUI demonstration, submission files and restrictions on preprocessing and evaluation with Python |
 | Whether public data are acceptable | Not confirmed | UCI Online Retail is selected, subject to course approval |
 | Report language, template, length | Not provided | Markdown documentation is now English; the submission format is unknown |
 | Presentation duration and demo requirements | Not provided | No dashboard has been implemented |

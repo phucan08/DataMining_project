@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "pandas": "3.0.1",
+    "numpy": "2.3.5",
+    "reportlab": "4.4.9",
+    "Pillow": "13.0.0"
+  },
+  "java": "openjdk version \"25.0.4\" 2026-07-21 LTS",
+  "java_executable": "D:\\java 25\\bin\\java.exe",
+  "weka_jar": "D:\\Weka-3-8-7\\weka.jar",
+  "weka_version": "3.8.7",
+  "weka_jar_sha256": "621054b25a950e5c61c04e859d0ca5fad5bde55435a1a4633144389d44ec52d5",
+  "graphics": "ReportLab SVG charts rendered to PNG with Sharp",
+  "sklearn_mlxtend_required_for_this_workflow": false
+}

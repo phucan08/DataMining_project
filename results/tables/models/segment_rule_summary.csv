@@ -1,0 +1,4 @@
+group,train_baskets,validation_baskets,selected_rules,minimum_count,relative_support
+global_identified,10075,2449,455,101,0.01
+Segment_1,6955,1694,574,70,0.01
+Segment_2,3120,755,230,32,0.01

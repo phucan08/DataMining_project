@@ -1,0 +1,10 @@
+{
+  "comparison": "same_train_profile_customer_cohort; same_masked_baskets; same_candidate_vocabulary_and_popularity_fallback",
+  "train_baskets": 10075,
+  "validation_baskets_in_cohort": 2449,
+  "eligible_masked_validation_baskets": 2274,
+  "validation_baskets_outside_cohort": 708,
+  "customer_segments_frozen_at": "2011-08-01",
+  "hyperparameters_reused_from_global_selection": true,
+  "final_test_scored": false
+}

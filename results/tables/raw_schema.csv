@@ -1,0 +1,9 @@
+﻿column,dtype,missing,unique_nonmissing
+InvoiceNo,string,0,25900
+StockCode,string,0,4070
+Description,object,1454,4223
+Quantity,int64,0,722
+InvoiceDate,datetime64[us],0,23260
+UnitPrice,float64,0,1630
+CustomerID,string,135080,4372
+Country,str,0,38

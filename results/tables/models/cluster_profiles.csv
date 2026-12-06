@@ -1,0 +1,3 @@
+Segment,customers,median_recency,median_frequency,median_monetary,total_monetary,customer_fraction,gross_purchase_value_fraction,description
+Segment_1,1048,19.0,5.0,1639.795,3605095.63,0.33322734499205087,0.799024360174722,"more recent, more frequent, higher gross spend"
+Segment_2,2097,102.0,1.0,315.0,906776.36,0.6667726550079491,0.2009756398252779,"less recent, less frequent, lower gross spend"
