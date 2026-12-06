@@ -10,7 +10,7 @@ import pandas as pd
 
 from .data_io import COLUMNS
 
-
+# label each invoice /train / validation / test from its timestamp  
 def assign_splits(timestamps: pd.Series, split: dict) -> pd.Series:
     edges = pd.to_datetime([split[key] for key in ["train_start", "train_end_exclusive", "validation_end_exclusive", "test_end_exclusive"]])
     if not all(edges[i] < edges[i + 1] for i in range(3)):
@@ -150,6 +150,7 @@ def fit_train_catalog(clean: pd.DataFrame) -> pd.DataFrame:
     return catalog.drop(columns="Description")
 
 
+# calculate the rfm for each customer in the train split 
 def make_rfm(baskets: pd.DataFrame, policy: dict) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     cutoff = pd.Timestamp(policy["rfm_reference_date"])
     if cutoff != pd.Timestamp(policy["time_split"]["train_end_exclusive"]):

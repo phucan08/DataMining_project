@@ -55,9 +55,9 @@ def audit(input_path: Path, output_dir: Path) -> dict:
         "additional_columns": sorted(set(data.columns) - set(EXPECTED_COLUMNS)),
         "distinct_invoice_ids": int(data["InvoiceNo"].nunique()),
         "distinct_product_ids": int(data["StockCode"].nunique()),
-        "distinct_identified_customer_ids": int(data["CustomerID"].nunique()),
+        "distinct_identified_customer_ids": int(data["CustomerID"].nunique()), #check the unique rows of identified column
         "distinct_countries": int(data["Country"].nunique()),
-        "date_min": None if dates.isna().all() else dates.min().isoformat(),
+        "date_min": None if dates.isna().all() else dates.min().isoformat(),  #isna() checks the missing values, isoformat returns formatted YYYY-MM-DD HH:MM:SS.mmmmmmnnn 
         "date_max": None if dates.isna().all() else dates.max().isoformat(),
         "missing_by_column": {str(k): int(v) for k, v in missing.items()},
         "exact_duplicate_rows_after_first": int(data.duplicated().sum()),
